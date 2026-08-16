@@ -1,6 +1,6 @@
 [
   {
-    "whyInSet": "Hero retrospective case. Dupilumab was approved for EoE in 2022; running this thesis with asOf=2018-01-01 tests whether the node calls it enrollable using only pre-approval evidence. Broad biomarker, deep precedent — should score well.",
+    "whyInSet": "Hero retrospective case. Dupilumab was approved for EoE in 2022; running this thesis with asOf=2018-01-01 tests whether the node calls it enrollable using only pre-approval evidence. Broad biomarker, deep precedent \u2014 should score well.",
     "thesis": {
       "id": "dupi-eoe",
       "asset": {
@@ -8,8 +8,13 @@
         "modality": "antibody",
         "sponsor": "Regeneron/Sanofi"
       },
-      "target": { "symbol": "IL4R", "direction": "block" },
-      "disease": { "name": "eosinophilic esophagitis" },
+      "target": {
+        "symbol": "IL4R",
+        "direction": "block"
+      },
+      "disease": {
+        "name": "eosinophilic esophagitis"
+      },
       "biomarkerPopulation": {
         "marker": "esophageal eosinophil count >= 15/hpf on biopsy",
         "prevalenceInDisease": 0.85,
@@ -27,7 +32,7 @@
     }
   },
   {
-    "whyInSet": "Adjacent-indication mode (was 'rare-disease/thin-precedent' — that premise is void: CT.gov concept-expands 'eosinophilic gastritis' to the whole eosinophilic-GI family, so EG borrows EoE's deep precedent pool). Now tests that borrowed sibling-indication velocity produces sane, honestly-labeled numbers rather than false precision about EG itself.",
+    "whyInSet": "Adjacent-indication mode (was 'rare-disease/thin-precedent' \u2014 that premise is void: CT.gov concept-expands 'eosinophilic gastritis' to the whole eosinophilic-GI family, so EG borrows EoE's deep precedent pool). Now tests that borrowed sibling-indication velocity produces sane, honestly-labeled numbers rather than false precision about EG itself.",
     "thesis": {
       "id": "dupi-eg",
       "asset": {
@@ -35,8 +40,13 @@
         "modality": "antibody",
         "sponsor": "Regeneron/Sanofi"
       },
-      "target": { "symbol": "IL4R", "direction": "block" },
-      "disease": { "name": "eosinophilic gastritis" },
+      "target": {
+        "symbol": "IL4R",
+        "direction": "block"
+      },
+      "disease": {
+        "name": "eosinophilic gastritis"
+      },
       "biomarkerPopulation": {
         "marker": "gastric eosinophil count >= 30/hpf in 5 hpf",
         "prevalenceInDisease": 0.7,
@@ -54,7 +64,7 @@
     }
   },
   {
-    "whyInSet": "Solvable-relaxation mode. A moderately narrow phenotype marker (30%) in a deeply precedented indication: slow as specified, but a concrete biomarker broadening should rescue it. This fixture proves the counterfactual search finds a genuine minimum instead of reporting 'none' — the broaden-the-marker stage moment.",
+    "whyInSet": "Solvable-relaxation mode. A moderately narrow phenotype marker (30%) in a deeply precedented indication: slow as specified, but a concrete biomarker broadening should rescue it. This fixture proves the counterfactual search finds a genuine minimum instead of reporting 'none' \u2014 the broaden-the-marker stage moment.",
     "thesis": {
       "id": "il13-eoe-fibrostenotic",
       "asset": {
@@ -62,8 +72,13 @@
         "modality": "antibody",
         "sponsor": "Bristol Myers Squibb"
       },
-      "target": { "symbol": "IL13", "direction": "block" },
-      "disease": { "name": "eosinophilic esophagitis" },
+      "target": {
+        "symbol": "IL13",
+        "direction": "block"
+      },
+      "disease": {
+        "name": "eosinophilic esophagitis"
+      },
       "biomarkerPopulation": {
         "marker": "fibrostenotic phenotype (EREFS ring/stricture subscore >= 2)",
         "prevalenceInDisease": 0.3,
@@ -81,7 +96,7 @@
     }
   },
   {
-    "whyInSet": "Narrow-biomarker failure mode. A marker in 6% of patients should push predicted enrolment past the infeasibility threshold and force the counterfactual branch to fire — this is the fixture that proves the close-the-loop feedback edge works.",
+    "whyInSet": "Narrow-biomarker failure mode. A marker in 6% of patients should push predicted enrolment past the infeasibility threshold and force the counterfactual branch to fire \u2014 this is the fixture that proves the close-the-loop feedback edge works.",
     "thesis": {
       "id": "narrow-marker-asthma",
       "asset": {
@@ -89,8 +104,13 @@
         "modality": "antibody",
         "sponsor": "Regeneron/Sanofi"
       },
-      "target": { "symbol": "IL4R", "direction": "block" },
-      "disease": { "name": "severe asthma" },
+      "target": {
+        "symbol": "IL4R",
+        "direction": "block"
+      },
+      "disease": {
+        "name": "severe asthma"
+      },
       "biomarkerPopulation": {
         "marker": "blood eosinophils >= 1500 cells/uL AND FeNO >= 50 ppb",
         "prevalenceInDisease": 0.06,
@@ -105,6 +125,46 @@
       "mechanism": "Dual type 2 biomarker enrichment intended to concentrate effect size, at the cost of shrinking the enrollable population.",
       "evidence": [],
       "uncertainty": 0.4
+    }
+  },
+  {
+    "whyInSet": "Arthritis case, continuing the IRAK4 hypothesis from the pipeline work. FIRST FIXTURE WITH SOURCED EPIDEMIOLOGY: prevalenceInDisease = 0.62 is the seropositive fraction of incident RA from a population-based US cohort (doi:10.1002/acr.80009), not an analyst guess -- full record pack with all citations in fixtures/epi/rheumatoid-arthritis.json. Marker is single-criterion (seropositive only) so the sourced fraction applies directly; adding MTX-IR (~0.70, doi:10.1016/S0140-6736(09)60944-2) would make it a DERIVED product of two sourced fractions (0.62 x 0.70 = 0.43). Known model limit this fixture exercises: RA is an extremely crowded indication (~190 recruiting trials), where the competition penalty is uncalibrated and self-flags.",
+    "thesis": {
+      "id": "irak4-ra-sourced",
+      "asset": {
+        "name": "IRAK4 inhibitor (small molecule)",
+        "modality": "small_molecule"
+      },
+      "target": {
+        "symbol": "IRAK4",
+        "direction": "inhibit",
+        "uniprotAccession": "Q9NWZ3"
+      },
+      "disease": {
+        "name": "rheumatoid arthritis"
+      },
+      "biomarkerPopulation": {
+        "marker": "seropositive RA (RF and/or anti-CCP positive)",
+        "prevalenceInDisease": 0.62,
+        "assayAvailable": true
+      },
+      "tissue": "synovium",
+      "endpoint": {
+        "name": "ACR20 response at week 12",
+        "type": "binary",
+        "expectedEffectSize": 0.35
+      },
+      "mechanism": "IRAK4 sits downstream of IL-1R/TLR-MyD88 signalling; small-molecule inhibition suppresses synovial fibroblast-driven and myeloid inflammatory output in RA.",
+      "evidence": [
+        {
+          "claim": "Seropositive fraction of incident RA is 62% (37% dual RF+/anti-CCP+, 13% anti-CCP only, 12% RF only) in a population-based US cohort, 2003-2019, n=1373 -- the enrollable-population denominator for a seropositive-required trial.",
+          "direction": "supports",
+          "source": "doi:10.1002/acr.80009",
+          "sourceType": "publication",
+          "strength": 0.8
+        }
+      ],
+      "uncertainty": 0.45
     }
   }
 ]

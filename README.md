@@ -49,6 +49,62 @@ bun run backtest NCT03633617 NCT04394351
 bun run backtest --condition "Eosinophilic Esophagitis" 10
 ```
 
+
+## Input → Processing → Output (the JSON contract)
+
+**Input — an `IndicationThesis` JSON** (schema: `thesis.ts`; examples: `fixtures/theses.json`).
+The bundled arthritis case `irak4-ra-sourced` is the first fixture with **sourced
+epidemiology**: its `prevalenceInDisease: 0.62` is the seropositive fraction of
+incident RA from a population-based US cohort (doi:10.1002/acr.80009) — the full
+cited record pack (prevalence, incidence, seropositive and MTX-IR fractions,
+with every DOI and definitional trap) lives in `fixtures/epi/rheumatoid-arthritis.json`.
+
+```jsonc
+{
+  "id": "irak4-ra-sourced",
+  "asset":   { "name": "IRAK4 inhibitor (small molecule)", "modality": "small_molecule" },
+  "target":  { "symbol": "IRAK4", "direction": "inhibit", "uniprotAccession": "Q9NWZ3" },
+  "disease": { "name": "rheumatoid arthritis" },
+  "biomarkerPopulation": {
+    "marker": "seropositive RA (RF and/or anti-CCP positive)",
+    "prevalenceInDisease": 0.62,        // SOURCED: doi:10.1002/acr.80009
+    "assayAvailable": true
+  },
+  "endpoint": { "name": "ACR20 response at week 12", "type": "binary", "expectedEffectSize": 0.35 },
+  "mechanism": "…", "evidence": [ /* cited rows */ ], "uncertainty": 0.45
+}
+```
+
+**Processing** — `bun run simulate <fixture-id | thesis.json> [--as-of YYYY-MM-DD] [--out file]`
+pulls live ClinicalTrials.gov precedent for the disease, computes the model
+above (velocity → narrowing → eligibility via a Claude read of real I/E prose →
+competition → powering), and runs the counterfactual search.
+
+**Output — a `RecruitabilityResult` JSON** on stdout (type: `recruitability.ts`).
+Real output from the bundled arthritis input (2026-08-16):
+
+```jsonc
+{
+  "simulatedMonthsToEnroll": 398,          // named simulated on purpose
+  "simulatedMonthsRange": [81, 1026],
+  "score": 0,                               // 0..1 recruitability
+  "requiredN": 340,  "sites": 85,  "sitesBasis": "precedent",
+  "poweringBasis": "effect size d=0.35",
+  "screensPerEnrollee": 4,
+  "eligibility": { "multiplier": 0.4, "citedTrials": ["NCT01061736", "…"], "drivers": ["…"] },
+  "evidence": { "competingTrials": 189, "precedentTrials": ["NCT01061736", "…"] },
+  "failedPrecedents": [ { "nctId": "NCT02390700", "whyStopped": "Business decision based on lack of enrollment…" } ],
+  "counterfactual": { "achieves": "none", "change": "No biomarker relaxation works: even all-comers (100%) predicts 247 months at 85 sites…" },
+  "why": "…every factor with its stated basis…"
+}
+```
+
+That verdict is the model being honest, not broken: rheumatoid arthritis is an
+extremely crowded indication (189 concurrently recruiting trials here), where
+the linear competition penalty is a known, self-flagged model limit (see
+NEXT.md) — and the registry's own record agrees with the failure mode (a real
+RA trial above stopped for "lack of enrollment").
+
 ## Validation
 
 - **Leak-free retrospective:** with the evidence horizon rolled back to

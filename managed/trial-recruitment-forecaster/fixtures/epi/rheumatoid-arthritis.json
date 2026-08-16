@@ -1,0 +1,56 @@
+{
+  "disease": "rheumatoid arthritis",
+  "accessedAt": "2026-08-15",
+  "records": [
+    {
+      "measure": "prevalence",
+      "value": 0.005,
+      "unit": "fraction of US adults",
+      "range": [0.004, 0.01],
+      "population": "US adults (commercially insured, claims-validated)",
+      "year": "2004-2014",
+      "caseDefinition": "diagnosed RA (claims-coded)",
+      "source": "doi:10.1007/s00296-017-3726-1",
+      "note": "Claims 0.41-0.54% < modeled < self-report; NEVER use NHANES self-report for RA (7x inflated, doi:10.5888/pcd22.240393)"
+    },
+    {
+      "measure": "prevalent_count",
+      "value": 17600000,
+      "unit": "people, global",
+      "range": [15800000, 20300000],
+      "population": "global, all ages",
+      "year": 2020,
+      "caseDefinition": "GBD modeled RA (cause_id 627)",
+      "source": "doi:10.1016/S2665-9913(23)00211-4",
+      "note": "GBD license is NON-COMMERCIAL; fine with citation for research use"
+    },
+    {
+      "measure": "incidence",
+      "value": 0.000409,
+      "unit": "fraction of US population per year (40.9/100k/yr)",
+      "population": "Olmsted County MN registry, 1995-2007",
+      "year": 2010,
+      "caseDefinition": "1987 ACR criteria, incident RA",
+      "source": "doi:10.1002/art.27425",
+      "note": "US registry ~3.5x GBD global modeled ASIR (~12/100k/yr) - use per geography"
+    },
+    {
+      "measure": "fraction_seropositive",
+      "value": 0.62,
+      "unit": "fraction of incident RA",
+      "population": "population-based incident cohort, US, 2003-2019 (n=1373)",
+      "caseDefinition": "RF and/or anti-CCP positive at incidence",
+      "source": "doi:10.1002/acr.80009",
+      "note": "Clinic prevalent cohorts run ~83% (doi:10.1515/rir-2024-0007); trial-enrolled populations look like the latter"
+    },
+    {
+      "measure": "fraction_mtx_inadequate_response",
+      "value": 0.7,
+      "unit": "fraction of early RA starting MTX",
+      "population": "SWEFOT trial, early RA, n=487",
+      "caseDefinition": "did NOT reach DAS28<=3.2 at 3-4 months on MTX",
+      "source": "doi:10.1016/S0140-6736(09)60944-2",
+      "note": "Only ~30% reach low disease activity on MTX alone"
+    }
+  ]
+}

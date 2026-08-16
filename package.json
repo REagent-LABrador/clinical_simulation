@@ -1,7 +1,7 @@
 {
   "name": "clinical-simulation",
   "version": "1.0.0",
-  "description": "Trial-recruitment forecaster: given an indication thesis, could this trial actually be enrolled, and how long would it take — every number traceable to a real NCT id.",
+  "description": "Trial-recruitment forecaster: given an indication thesis, could this trial actually be enrolled, and how long would it take \u2014 every number traceable to a real NCT id.",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -10,7 +10,8 @@
     "backtest": "bun managed/trial-recruitment-forecaster/backtest.ts",
     "typecheck": "tsc --noEmit",
     "check": "ultracite check",
-    "fix": "ultracite fix"
+    "fix": "ultracite fix",
+    "simulate": "bun managed/trial-recruitment-forecaster/simulate.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.112.4",
