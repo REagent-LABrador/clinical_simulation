@@ -35,6 +35,7 @@ bun install
 cp .env.example .env   # add ANTHROPIC_API_KEY
 
 bun run typecheck && bun run check   # no key needed
+bun test                             # contract + interpretability tests, no key needed
 
 # Every bundled thesis fixture against current registry evidence
 bun run demo
@@ -119,7 +120,7 @@ output (abridged):
 ```jsonc
 {
   "input": { "id": "irak4-ra-sourced", "as_of_date": null, "…": "verbatim echo" },
-  "simulated_months_to_enroll": 455,       // a design-failure signal, not a schedule
+  "simulated_months_to_enroll": 398,       // a design-failure signal, not a schedule
   "score": 0,
   "evidence": { "competing_trials": 189 }, // RA: the most crowded market in immunology
   "screens_per_enrollee": 4,
@@ -128,6 +129,9 @@ output (abridged):
     "achieves": "none",
     "change": "No biomarker relaxation works: even all-comers (100%) predicts 247 months at 85 sites…",
     "simulated_months_after": 247
+  },
+  "interpretability": {                    // the shared LABrador contract (see below)
+    "headline": { "result": "INFEASIBLE_TRIAL_DESIGN", "status": "SUPPORTED", "…": "…" }
   }
 }
 ```
@@ -135,7 +139,7 @@ output (abridged):
 The registry itself agrees with the verdict — a real RA trial in the output
 stopped for *"lack of enrollment"*.
 
-### Reading the output (all 18 keys, always present, null when unretrieved)
+### Reading the output (all 19 keys, always present, null when unretrieved)
 
 | Key | What it is |
 |---|---|
@@ -151,6 +155,64 @@ stopped for *"lack of enrollment"*.
 | `failed_precedents` | Terminated trials in the indication with registry-stated reasons |
 | `counterfactual` | The smallest biomarker relaxation that rescues the design (`good`/`feasible`), or `none` + the binding constraint. Null when nothing needs rescuing |
 | `waterfall_delta`, `why`, `as_of_date` | The thesis-scoreboard contribution, the one-paragraph derivation, and the echoed horizon |
+| `interpretability` | The shared LABrador interpretability contract — headline verdict, ordered derivation steps, evidence/assumption links, uncertainty semantics, structured limitations. See the section below |
+
+### The `interpretability` block
+
+Every successful or domain-abstaining run carries a top-level
+`interpretability` object conforming to the shared LABrador contract
+([`schemas/interpretability.schema.json`](./schemas/interpretability.schema.json),
+required by the output schema — removing the block makes validation fail).
+It exists so a UI can answer, without module-specific code: what was
+concluded, why, on which evidence and assumptions, how each value was
+derived, what uncertainty remains, and what would change the verdict. It is
+built **deterministically from the authoritative result** — nothing is
+recomputed, no second model.
+
+- **`headline.result`** is the stable feasibility verdict, bucketed from the
+  *same* 18/48-month thresholds that define `score`:
+  `FEASIBLE` (≤18 simulated months, score 1) ·
+  `FEASIBLE_WITH_RISK` (18–48 months) ·
+  `INFEASIBLE_TRIAL_DESIGN` (≥48 months, score 0 — the module abstains from
+  blessing the design; the counterfactual, when one exists, names the
+  smallest rescuing biomarker relaxation). `headline.status` is `QUALIFIED`
+  instead of `SUPPORTED` whenever the run leaned on a fallback (assumed
+  eligibility, fallback velocity) or landed in the with-risk band.
+- **`steps`** is the ordered derivation: precedent pool → velocity →
+  eligibility → narrowing → screening → competition → sample size →
+  powering → sites → effective velocity → enrolment duration → score →
+  feasibility (→ counterfactual) → waterfall, each with method, formula,
+  inputs, and result.
+- **`evidence`** carries one entry per NCT id behind the anchors
+  (`evidence.precedent.*`, `evidence.criteria.*`, `evidence.failed.*` — the
+  registry's stated stop reason is preserved as a verified `quote`), the two
+  registry search descriptors, and any thesis-supplied sources (DOI/PMID
+  URLs derived mechanically; the thesis's 0–1 `strength` recodes to
+  HIGH ≥0.7 / MODERATE ≥0.4 / LOW below).
+- **`assumptions`** declares the two run inputs that behave as assumptions
+  (biomarker prevalence, the model-read eligibility multiplier — flagged
+  `synthetic` when it was an assumed-neutral default) plus **every model
+  constant and threshold** (competition share 0.08, narrowing floor 0.10,
+  18/48-month thresholds, dropout inflation 1.3, powering constant,
+  clamps, page sizes, waterfall scale).
+- **`uncertainty`** labels `simulated_months_range` for what it is: a
+  **velocity-percentile scenario band** (fast = p75, slow = p25 of observed
+  precedent velocities), *not* a confidence interval and *not* percentiles
+  of a months distribution. No RNG, no Monte Carlo: `seed` and `draws` are
+  null.
+- **`limitations`** are structured (`code` / `severity` / `message` /
+  `field_path`): the always-on ones state that every number is simulated,
+  that **enrollment duration is not launch delay**, and that **`score` is a
+  heuristic, not a probability of approval**; conditional ones flag
+  fallbacks, unknown-as-null fields, the unsealed LLM horizon in
+  retrospective runs, and uncalibrated competition in crowded indications.
+- Unknown values stay `null` with an explaining limitation — never silently
+  0. IDs are stable machine names; every `evidence_id`/`assumption_id`/
+  `metric_id` reference resolves (enforced by tests in
+  `managed/trial-recruitment-forecaster/*.test.ts`, runnable via `bun test`).
+
+The committed examples above contain real generated blocks; regenerate with
+`bun run simulate <request.json> --out <result.json>`.
 
 ### What rejection looks like
 
@@ -185,20 +247,28 @@ managed/trial-recruitment-forecaster/
   thesis.ts          IndicationThesis — the input contract (zod)
   ctgov.ts           ClinicalTrials.gov API v2 client (asOf horizons, endpoint-window parsing)
   recruitability.ts  the engine (model above + counterfactual search)
+  boundary.ts        org-dialect translation (request → thesis, result → 19-key output)
+  interpretability.ts            deterministic builder for the shared interpretability block
+  interpretability-invariants.ts contract rules a JSON Schema can't express (IDs, refs, units)
+  *.test.ts          bun:test suite: schema validation, reference integrity, bucketing (bun test)
   demo.ts            runnable demo over the fixtures
   backtest.ts        validation harness
   fixtures/          4 theses, one per failure mode, each with a whyInSet rationale
   NEXT.md            living state-of-play: model, results, ranked limitations
 lib/                 minimal runtime (Anthropic client + credential hygiene)
+schemas/             input/output/interpretability JSON Schemas + committed real-run examples
 ```
 
 ## Honesty requirement
 
 Every number this engine emits is **simulated**, and the field names say so
 (`simulatedMonthsToEnroll`, `simulatedMonthsRange`). Provenance fields
-(`poweringBasis`, `sitesBasis`, `why`) state where each factor came from.
-This output looks authoritative and is therefore easy to misread as
-validated — keep the labels in any UI built on top of it.
+(`poweringBasis`, `sitesBasis`, `why`) state where each factor came from,
+and the `interpretability` block restates the same warnings as structured
+limitations (`SIMULATED_NOT_OBSERVED`, `SCORE_IS_HEURISTIC`,
+`ENROLLMENT_DURATION_NOT_LAUNCH_DELAY`) so a UI can render them without
+parsing prose. This output looks authoritative and is therefore easy to
+misread as validated — keep the labels in any UI built on top of it.
 
 ## Provenance
 

@@ -1,7 +1,7 @@
 {
   "name": "clinical-simulation",
   "version": "1.0.0",
-  "description": "Trial-recruitment forecaster: given an indication thesis, could this trial actually be enrolled, and how long would it take \u2014 every number traceable to a real NCT id.",
+  "description": "Trial-recruitment forecaster: given an indication thesis, could this trial actually be enrolled, and how long would it take — every number traceable to a real NCT id.",
   "type": "module",
   "private": true,
   "license": "MIT",
@@ -12,7 +12,8 @@
     "check": "ultracite check",
     "fix": "ultracite fix",
     "simulate": "bun managed/trial-recruitment-forecaster/simulate.ts",
-    "eval:ra": "bun evals/rheumatoid-arthritis/run.ts"
+    "eval:ra": "bun evals/rheumatoid-arthritis/run.ts",
+    "test": "bun test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.112.4",
@@ -21,7 +22,9 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.3",
+    "@types/bun": "^1.3.14",
     "@types/node": "^26.1.1",
+    "ajv": "^8.20.0",
     "typescript": "^7.0.2",
     "ultracite": "7.9.4"
   }

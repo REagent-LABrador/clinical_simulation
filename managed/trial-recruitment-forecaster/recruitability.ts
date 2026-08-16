@@ -34,21 +34,35 @@ import {
 import type { IndicationThesis } from "./thesis.ts";
 
 /** Trials enrolling this fast per site per month when precedent is unusable. */
-const FALLBACK_VELOCITY = 0.5;
+export const FALLBACK_VELOCITY = 0.5;
 /** Site count when precedent can't supply one (see `sitesFromPrecedent`). */
-const DEFAULT_SITES = 40;
+export const DEFAULT_SITES = 40;
+/** Precedent can raise the site estimate up to here, never beyond. */
+export const MAX_SITES = 250;
 /**
  * One page of 50 was measurably unstable: the same condition returned a
  * velocity of 0.27 on page 1 alone and 0.405 with 100 results. Page 1 lies.
  */
-const SEARCH_PAGE_SIZE = 100;
+export const SEARCH_PAGE_SIZE = 100;
+/** Precedents get the deepest page — velocity/N/sites all derive from it. */
+export const PRECEDENT_PAGE_SIZE = 300;
+/** Page size for the any-status sweep behind historical competition counts. */
+export const HORIZON_COMPETITION_PAGE_SIZE = 500;
 /** Months beyond which a sponsor treats enrolment as infeasible. */
-const INFEASIBLE_MONTHS = 48;
-const GOOD_MONTHS = 18;
+export const INFEASIBLE_MONTHS = 48;
+export const GOOD_MONTHS = 18;
 /** Each concurrently recruiting competitor takes this share of the pool. */
 export const COMPETITION_SHARE = 0.08;
 /** Eligibility samples per assessment; the median multiplier is used. */
-const ELIGIBILITY_SAMPLES = 3;
+export const ELIGIBILITY_SAMPLES = 3;
+/** Model that reads precedent I/E prose (see `assessEligibility`). */
+export const ELIGIBILITY_MODEL = "claude-sonnet-5";
+/** n per arm ≈ 16/d²: two-arm, 80% power, alpha 0.05 two-sided. */
+export const POWERING_CONSTANT = 16;
+/** Required N when the thesis has no effect size AND precedent has no counts. */
+export const DEFAULT_REQUIRED_N = 200;
+/** waterfallDelta = round((score − 0.5) × WATERFALL_SCALE). */
+export const WATERFALL_SCALE = 24;
 
 /**
  * The narrowing penalty (biomarker prevalence × eligibility pass rate)
@@ -90,6 +104,37 @@ export type EligibilityBurden = {
   reasoning: string;
 };
 
+/**
+ * Intermediate model quantities behind the headline numbers, exposed verbatim
+ * for the interpretability layer — every value here is the one the calculation
+ * above actually used, never recomputed downstream.
+ */
+export type RecruitabilityModel = {
+  /** Median patients/site/enrolling-month across precedents (or the fallback). */
+  baseVelocity: number;
+  competitionPenalty: number;
+  /** Completed trials registered for the condition (page sampled from this). */
+  completedRegisteredTotal: number;
+  effectiveVelocity: number;
+  eligibilityBasis: "llm_median" | "assumed_neutral";
+  highVelocity: number;
+  lowVelocity: number;
+  /** max(prevalence × eligibility multiplier, NARROWING_FLOOR). */
+  narrowing: number;
+  narrowingFloorApplied: boolean;
+  phase3FloorApplied: boolean;
+  phase3PrecedentCount: number;
+  /** Completed interventional precedents after horizon filtering. */
+  precedentCount: number;
+  /** Base required-N before the phase-3 floor was considered. */
+  requiredNBase: number;
+  requiredNBasis: "effect_size_formula" | "precedent_median" | "default";
+  velocityBasis: "precedent" | "fallback";
+  /** interquartile = observed p25/p75; heuristic = ×0.5/×2 (<4 samples). */
+  velocityRangeBasis: "interquartile" | "heuristic";
+  velocitySampleCount: number;
+};
+
 export type RecruitabilityResult = {
   asOf?: string;
   /** The cheapest change that makes an infeasible trial feasible. */
@@ -106,6 +151,8 @@ export type RecruitabilityResult = {
   eligibility: EligibilityBurden;
   evidence: { competingTrials: number; precedentTrials: string[] };
   failedPrecedents: { nctId: string; whyStopped: string }[];
+  /** See RecruitabilityModel — the interpretability layer's raw material. */
+  model: RecruitabilityModel;
   /** Median N of phase-3 precedents — the registrational-reality anchor. */
   phase3MedianN?: number;
   /** How `requiredN` was derived, for traceability. */
@@ -168,7 +215,7 @@ export function velocities(trials: TrialRecord[]): number[] {
 }
 
 /** Real trials over-enrol against dropout and non-evaluable patients. */
-const DROPOUT_INFLATION = 1.3;
+export const DROPOUT_INFLATION = 1.3;
 
 /**
  * Required N, reconciled against registrational reality.
@@ -186,12 +233,24 @@ function requiredSampleSize(
   thesis: IndicationThesis,
   precedentMedian: number | undefined,
   phase3: { count: number; medianN: number | undefined }
-): { basis: string; n: number } {
+): {
+  base: number;
+  baseKind: RecruitabilityModel["requiredNBasis"];
+  basis: string;
+  floorApplied: boolean;
+  n: number;
+} {
   const d = thesis.endpoint.expectedEffectSize;
   const formula = d
-    ? Math.ceil((16 / (d * d)) * 2 * DROPOUT_INFLATION)
+    ? Math.ceil((POWERING_CONSTANT / (d * d)) * 2 * DROPOUT_INFLATION)
     : undefined;
-  const base = formula ?? Math.ceil(precedentMedian ?? 200);
+  const base = formula ?? Math.ceil(precedentMedian ?? DEFAULT_REQUIRED_N);
+  let baseKind: RecruitabilityModel["requiredNBasis"] = "default";
+  if (formula !== undefined) {
+    baseKind = "effect_size_formula";
+  } else if (precedentMedian !== undefined) {
+    baseKind = "precedent_median";
+  }
   const baseBasis = formula
     ? `effect size d=${d}`
     : "precedent median (no effect size in thesis)";
@@ -202,11 +261,14 @@ function requiredSampleSize(
       : undefined;
   if (floor !== undefined && floor > base) {
     return {
+      base,
+      baseKind,
       basis: `phase-3 precedent median (${phase3.count} trials) floors the ${baseBasis} estimate of ${base}`,
+      floorApplied: true,
       n: floor,
     };
   }
-  return { basis: baseBasis, n: base };
+  return { base, baseKind, basis: baseBasis, floorApplied: false, n: base };
 }
 
 /**
@@ -236,7 +298,7 @@ function sitesFromPrecedent(
   if (p75 === undefined) {
     return;
   }
-  return Math.min(Math.max(Math.round(p75), DEFAULT_SITES), 250);
+  return Math.min(Math.max(Math.round(p75), DEFAULT_SITES), MAX_SITES);
 }
 
 /**
@@ -248,17 +310,24 @@ async function assessEligibility(
   thesis: IndicationThesis,
   precedents: TrialRecord[],
   asOf?: string
-): Promise<EligibilityBurden> {
+): Promise<{
+  basis: RecruitabilityModel["eligibilityBasis"];
+  burden: EligibilityBurden;
+}> {
   const withCriteria = precedents
     .filter((t) => t.eligibilityCriteria)
     .slice(0, 5);
 
   if (withCriteria.length === 0) {
     return {
-      citedTrials: [],
-      drivers: ["No precedent eligibility criteria available"],
-      multiplier: 0.5,
-      reasoning: "No precedent trials published I/E criteria; assumed neutral.",
+      basis: "assumed_neutral",
+      burden: {
+        citedTrials: [],
+        drivers: ["No precedent eligibility criteria available"],
+        multiplier: 0.5,
+        reasoning:
+          "No precedent trials published I/E criteria; assumed neutral.",
+      },
     };
   }
 
@@ -302,7 +371,7 @@ Reply with ONLY a JSON object:
       const res = await client.messages.create({
         max_tokens: 1024,
         messages: [{ content: prompt, role: "user" }],
-        model: "claude-sonnet-5",
+        model: ELIGIBILITY_MODEL,
       });
       const text = res.content
         .map((b) => (b.type === "text" ? b.text : ""))
@@ -336,14 +405,18 @@ Reply with ONLY a JSON object:
 
   const sorted = [...samples].sort((a, b) => a.multiplier - b.multiplier);
   const medianSample = sorted[Math.floor(sorted.length / 2)];
-  return (
-    medianSample ?? {
+  if (medianSample) {
+    return { basis: "llm_median", burden: medianSample };
+  }
+  return {
+    basis: "assumed_neutral",
+    burden: {
       citedTrials: [],
       drivers: ["Eligibility assessment unavailable (all samples failed)"],
       multiplier: 0.5,
       reasoning: "All eligibility samples failed; assumed neutral.",
-    }
-  );
+    },
+  };
 }
 
 /**
@@ -465,11 +538,10 @@ export async function assessRecruitability(
   const { asOf } = opts;
 
   const [completed, recruiting, stopped, anyStatus] = await Promise.all([
-    // Precedents get the deepest page — velocity/N/sites all derive from it.
     searchTrials({
       asOf,
       condition: thesis.disease.name,
-      pageSize: 300,
+      pageSize: PRECEDENT_PAGE_SIZE,
       statuses: ["COMPLETED"],
     }),
     searchTrials({
@@ -490,7 +562,7 @@ export async function assessRecruitability(
       ? searchTrials({
           asOf,
           condition: thesis.disease.name,
-          pageSize: 500,
+          pageSize: HORIZON_COMPETITION_PAGE_SIZE,
         })
       : Promise.resolve({ total: 0, trials: [] as TrialRecord[] }),
   ]);
@@ -554,7 +626,8 @@ export async function assessRecruitability(
   const lowVelocity = percentile(vs, 0.25) ?? baseVelocity * 0.5;
   const highVelocity = percentile(vs, 0.75) ?? baseVelocity * 2;
 
-  const eligibility = await assessEligibility(thesis, precedents, asOf);
+  const { basis: eligibilityBasis, burden: eligibility } =
+    await assessEligibility(thesis, precedents, asOf);
 
   const cPenalty = competitionPenalty(competingTrials);
   const p = thesis.biomarkerPopulation.prevalenceInDisease;
@@ -647,6 +720,30 @@ export async function assessRecruitability(
       )
       .slice(0, 5)
       .map((t) => ({ nctId: t.nctId, whyStopped: t.whyStopped ?? "" })),
+    model: {
+      baseVelocity,
+      competitionPenalty: cPenalty,
+      completedRegisteredTotal: completed.total,
+      effectiveVelocity: effectiveVelocity({
+        baseVelocity,
+        competitionPenalty: cPenalty,
+        eligibilityMultiplier: eligibility.multiplier,
+        prevalence: p,
+      }),
+      eligibilityBasis,
+      highVelocity,
+      lowVelocity,
+      narrowing: Math.max(p * eligibility.multiplier, NARROWING_FLOOR),
+      narrowingFloorApplied: floored,
+      phase3FloorApplied: powering.floorApplied,
+      phase3PrecedentCount: phase3Ns.length,
+      precedentCount: precedents.length,
+      requiredNBase: powering.base,
+      requiredNBasis: powering.baseKind,
+      velocityBasis: vs.length > 0 ? "precedent" : "fallback",
+      velocityRangeBasis: vs.length >= 4 ? "interquartile" : "heuristic",
+      velocitySampleCount: vs.length,
+    },
     phase3MedianN,
     poweringBasis: powering.basis,
     precedentMedianN,
@@ -660,7 +757,7 @@ export async function assessRecruitability(
     simulatedMonthsToEnroll,
     sites,
     sitesBasis,
-    waterfallDelta: Math.round((score - 0.5) * 24),
+    waterfallDelta: Math.round((score - 0.5) * WATERFALL_SCALE),
     why: `${requiredN} patients (${powering.basis}) at ${sites} sites (${sitesBasis === "precedent" ? "p75 of at-scale precedents" : sitesBasis}); precedent velocity ${baseVelocity.toFixed(2)} pt/site/mo across ${vs.length} completed trials${completed.total > completed.trials.length ? ` (sampled from ${completed.total} registered)` : ""}, narrowed by ${(p * 100).toFixed(0)}% biomarker prevalence and ${(eligibility.multiplier * 100).toFixed(0)}% eligibility pass rate, with ~${competingTrials} interventional trials competing for the same patients${asOf ? " at the horizon" : ""}.${floored ? ` Flow-model narrowing (${(p * eligibility.multiplier * 100).toFixed(1)}%) sits below the ${(NARROWING_FLOOR * 100).toFixed(0)}% active-screening floor, so the floor applies — the low-prevalence cost lands as ~${screensPerEnrollee} patients screened per enrollee, not as infinite months.` : ""}`,
   };
 }

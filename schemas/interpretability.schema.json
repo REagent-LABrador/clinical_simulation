@@ -1,0 +1,577 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/REagent-LABrador/clinical_simulation/schemas/interpretability.schema.json",
+  "title": "LABrador interpretability contract",
+  "description": "Shared interpretability block every LABrador module emits with each successful or domain-abstaining run (infrastructure failures that produce no result file are the orchestrator's problem, not this schema's). It exists so a UI can answer, without module-specific code: what was concluded, why, on which evidence and assumptions, how each derived value was calculated, what uncertainty and limitations remain, and what would change the conclusion. Runtime provenance (repo SHA, input/output hashes, LIVE/CACHED/FALLBACK origin, duration, exit status) is added by the orchestrator and is deliberately NOT duplicated here. Contract rules a validator cannot fully express: IDs are stable machine names (never derived from array position) and unique within their collection; every *_id reference must resolve; unknown values are JSON null plus an explaining limitation (never silently 0/false/empty); heuristic scores are labeled heuristic and never called probabilities; interval bounds state whether they are scenarios, percentiles, or confidence intervals; no NaN/Infinity; no HTML. Doc keys beginning with '_' are permitted anywhere.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "headline",
+    "metrics",
+    "steps",
+    "evidence",
+    "assumptions",
+    "uncertainty",
+    "limitations",
+    "counterfactuals",
+    "lineage",
+    "extensions"
+  ],
+  "patternProperties": {
+    "^_": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "description": "Version of this interpretability contract (semver).",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "headline": {
+      "description": "The one-glance answer: what did this module conclude?",
+      "type": "object",
+      "required": ["title", "result", "plain_language", "status", "basis"],
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "description": "Short UI title. No HTML.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "result": {
+          "description": "Stable machine-readable result token (module-defined vocabulary, e.g. FEASIBLE / FEASIBLE_WITH_RISK / INFEASIBLE_TRIAL_DESIGN for the trial-recruitment forecaster).",
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "plain_language": {
+          "description": "One-sentence human explanation of the result.",
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "description": "How solid the module's own conclusion is: SUPPORTED = evidence-backed; QUALIFIED = holds but with material caveats or fallbacks; INCONCLUSIVE = could not conclude; FAILED = the module ran but the domain computation failed; NOT_APPLICABLE = the question does not apply to this input.",
+          "enum": [
+            "SUPPORTED",
+            "QUALIFIED",
+            "INCONCLUSIVE",
+            "FAILED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "basis": {
+          "description": "What kinds of information the conclusion rests on. OBSERVED = real recorded data; INFERRED = judgement over real data (e.g. an LLM read of source text); MODELED = arithmetic/model output; SYNTHETIC = defaulted or assumed-neutral values were used somewhere load-bearing.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["OBSERVED", "INFERRED", "MODELED", "SYNTHETIC"]
+          }
+        }
+      }
+    },
+    "metrics": {
+      "description": "The numbers a UI should surface, each with unit, meaning, and links to the evidence/assumptions behind it. An important metric with neither link must be flagged by an UNTAGGED_VALUE limitation.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "value",
+          "unit",
+          "display",
+          "meaning",
+          "direction",
+          "evidence_ids",
+          "assumption_ids"
+        ],
+        "patternProperties": {
+          "^_": {}
+        },
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/metric_id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "description": "The metric's value at full native precision, or null when genuinely unknown (a limitation must then explain why).",
+            "type": ["number", "null"]
+          },
+          "unit": {
+            "$ref": "#/$defs/unit"
+          },
+          "display": {
+            "description": "Short pre-formatted display string (rounding lives here, never in `value`). No HTML.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "meaning": {
+            "description": "Why this number matters — and what it must NOT be read as, where that risk exists.",
+            "type": "string",
+            "minLength": 1
+          },
+          "direction": {
+            "description": "Whether a larger value is favorable (positive), unfavorable (negative), neither (neutral), context-dependent (mixed), or unknown.",
+            "enum": ["positive", "negative", "neutral", "mixed", "unknown"]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence_id"
+            }
+          },
+          "assumption_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/assumption_id"
+            }
+          }
+        }
+      }
+    },
+    "steps": {
+      "description": "Ordered calculation/decision steps: how the module got from inputs to conclusion. Order is execution order.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "method",
+          "formula",
+          "inputs",
+          "result",
+          "evidence_ids",
+          "assumption_ids"
+        ],
+        "patternProperties": {
+          "^_": {}
+        },
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/step_id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "description": "Named method (e.g. 'median of observed precedent velocities', 'bisection over the months-vs-prevalence curve').",
+            "type": "string",
+            "minLength": 1
+          },
+          "formula": {
+            "description": "Human-readable formula, or null when the step is not a formula (a search, an LLM judgement, a lookup).",
+            "type": ["string", "null"]
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/valued_ref"
+            }
+          },
+          "result": {
+            "$ref": "#/$defs/valued_result"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/evidence_id"
+            }
+          },
+          "assumption_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/assumption_id"
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "description": "Sources supporting claims. `synthetic` is true only for placeholder sources, which must also be explained by a limitation.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "claim",
+          "source_type",
+          "source_id",
+          "source_url",
+          "locator",
+          "quote",
+          "grade",
+          "synthetic"
+        ],
+        "patternProperties": {
+          "^_": {}
+        },
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/evidence_id"
+          },
+          "claim": {
+            "description": "The claim this source supports.",
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "enum": [
+              "trial",
+              "publication",
+              "database",
+              "registry",
+              "simulation",
+              "other"
+            ]
+          },
+          "source_id": {
+            "description": "Real identifier: NCT id, DOI, PMID, accession, or a stated query descriptor for aggregate registry counts.",
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "description": "Resolvable URL for the source, or null when none exists.",
+            "type": ["string", "null"],
+            "pattern": "^https?://"
+          },
+          "locator": {
+            "description": "Where in the source (figure, section, registry field), or null.",
+            "type": ["string", "null"]
+          },
+          "quote": {
+            "description": "Short VERIFIED quote from the source, or null. Never paraphrase into this field.",
+            "type": ["string", "null"]
+          },
+          "grade": {
+            "description": "Strength of support for the claim: HIGH = direct primary statement or randomized human data; MODERATE = real data with known imprecision; LOW = weak/indirect; UNSUPPORTED = asserted without a source.",
+            "enum": ["HIGH", "MODERATE", "LOW", "UNSUPPORTED"]
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "description": "Inputs taken as given plus every model constant and threshold, each with the reason it was selected. `synthetic` marks defaulted/assumed-neutral values (which must also raise a limitation).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "value", "unit", "basis", "synthetic"],
+        "patternProperties": {
+          "^_": {}
+        },
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/assumption_id"
+          },
+          "path": {
+            "description": "Where the value lives: an input path (input.*), an output path (output.*), or a model constant (model.constants.*).",
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": ["number", "string", "boolean", "null"]
+          },
+          "unit": {
+            "type": ["string", "null"],
+            "minLength": 1
+          },
+          "basis": {
+            "description": "Why this value was selected — its provenance or rationale.",
+            "type": "string",
+            "minLength": 1
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "if": {
+          "properties": {
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "unit": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "description": "What the module knows about how wrong it could be. `limitations` here must state what the intervals do and do NOT mean.",
+      "type": "object",
+      "required": ["method", "intervals", "seed", "draws", "limitations"],
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "description": "How uncertainty was quantified (Monte Carlo, scenario range, heuristic score, none), stating whether bounds are scenarios, percentiles, or confidence intervals.",
+          "type": "string",
+          "minLength": 1
+        },
+        "intervals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "metric_id",
+              "low",
+              "central",
+              "high",
+              "unit",
+              "confidence_level"
+            ],
+            "patternProperties": {
+              "^_": {}
+            },
+            "additionalProperties": false,
+            "properties": {
+              "metric_id": {
+                "$ref": "#/$defs/metric_id"
+              },
+              "low": {
+                "type": "number"
+              },
+              "central": {
+                "type": "number"
+              },
+              "high": {
+                "type": "number"
+              },
+              "unit": {
+                "$ref": "#/$defs/unit"
+              },
+              "confidence_level": {
+                "description": "Confidence level in (0,1] when the bounds are a genuine confidence/credible interval; null for scenario or percentile bounds.",
+                "type": ["number", "null"],
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "seed": {
+          "description": "RNG seed when the method draws random numbers; null when no RNG is involved.",
+          "type": ["number", "string", "null"]
+        },
+        "draws": {
+          "description": "Monte Carlo draw count; null when the method is not sampling-based.",
+          "type": ["integer", "null"]
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "limitations": {
+      "description": "Structured caveats: everything a careful reader must know before trusting the headline.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "message", "field_path"],
+        "patternProperties": {
+          "^_": {}
+        },
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "description": "Stable machine code for the limitation class.",
+            "type": "string",
+            "pattern": "^[A-Z0-9_]+$"
+          },
+          "severity": {
+            "enum": ["INFO", "WARNING", "ERROR"]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field_path": {
+            "description": "The output field the limitation is about, or null when it applies to the run as a whole.",
+            "type": ["string", "null"]
+          }
+        }
+      }
+    },
+    "counterfactuals": {
+      "description": "What would change or falsify the conclusion. Empty only when genuinely not applicable, with a limitation explaining the absence.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["change", "result", "meaning"],
+        "patternProperties": {
+          "^_": {}
+        },
+        "additionalProperties": false,
+        "properties": {
+          "change": {
+            "description": "What input or condition changed.",
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "description": "Result of the change.",
+            "type": "string",
+            "minLength": 1
+          },
+          "meaning": {
+            "description": "Why the change matters.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "lineage": {
+      "description": "Which inputs produced which outputs, and how.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["output_path", "input_paths", "transformation"],
+        "patternProperties": {
+          "^_": {}
+        },
+        "additionalProperties": false,
+        "properties": {
+          "output_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input_paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "transformation": {
+            "description": "How the inputs produced the output.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "extensions": {
+      "description": "Module-specific structured data (e.g. engine/data versions). The shared UI must never REQUIRE anything in here.",
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "metric_id": {
+      "type": "string",
+      "pattern": "^metric\\.[A-Za-z0-9_]+(\\.[A-Za-z0-9_-]+)*$"
+    },
+    "step_id": {
+      "type": "string",
+      "pattern": "^step\\.[A-Za-z0-9_]+(\\.[A-Za-z0-9_-]+)*$"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^evidence\\.[A-Za-z0-9_]+(\\.[A-Za-z0-9_-]+)*$"
+    },
+    "assumption_id": {
+      "type": "string",
+      "pattern": "^assumption\\.[A-Za-z0-9_]+(\\.[A-Za-z0-9_-]+)*$"
+    },
+    "unit": {
+      "description": "Unit for a numeric value (USD, USD/patient-year, fraction, score, months, patients, trials, points, patients/site-month, ...). Required for every numeric metric.",
+      "type": "string",
+      "minLength": 1
+    },
+    "valued_ref": {
+      "description": "A named input to a step: where it came from, its value, and its unit (required when the value is numeric; null otherwise allowed).",
+      "type": "object",
+      "required": ["path", "value", "unit"],
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": ["number", "string", "boolean", "null"]
+        },
+        "unit": {
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "valued_result": {
+      "description": "A step's result. Numeric results must carry a unit; string results (e.g. a feasibility token) carry null.",
+      "type": "object",
+      "required": ["value", "unit"],
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": ["number", "string", "boolean", "null"]
+        },
+        "unit": {
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

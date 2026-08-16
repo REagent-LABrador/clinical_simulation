@@ -2,17 +2,23 @@
   "as_of_date": "2018-01-01",
   "counterfactual": null,
   "eligibility": {
-    "cited_trials": ["NCT02227836", "NCT02353078", "NCT00895817"],
+    "cited_trials": [
+      "NCT02227836",
+      "NCT00961233",
+      "NCT02353078",
+      "NCT00895817"
+    ],
     "drivers": [
-      "exclusion of conditions associated with esophageal eosinophilia (Crohn's, Churg-Strauss, achalasia, hypereosinophilic syndrome) per NCT02227836/NCT02353078",
-      "requirement for persistent symptoms/eosinophilia after PPI trial per NCT02227836",
-      "age range restrictions (e.g., 18-90, 18-80) per NCT02227836/NCT02353078/NCT00895817",
-      "exclusion for pregnancy/lactation per NCT02353078/NCT00895817",
-      "exclusion for coagulopathy or bleeding risk per NCT00895817",
-      "inability to consent or language/literacy barriers per NCT02227836/NCT02353078"
+      "Exclusion of other causes of esophageal eosinophilia (Crohn's, Churg-Strauss, achalasia, hypereosinophilic syndrome)",
+      "Requirement for prior PPI trial failure or persistent eosinophilia after PPI therapy",
+      "Recent topical/systemic steroid use exclusion",
+      "Age restrictions (typically 18+)",
+      "Pregnancy/lactation exclusion",
+      "Coagulation abnormalities or contraindications to endoscopy/sedation",
+      "Inability to consent or complete study procedures (language, cognitive issues)"
     ],
     "multiplier": 0.6,
-    "reasoning": "Even after meeting the eosinophil threshold, many patients would be excluded due to comorbid eosinophilic conditions, PPI-response requirements, age or pregnancy restrictions, and endoscopy-related safety exclusions as seen across the precedent EoE trials. Combining these moderate, overlapping exclusion criteria suggests roughly 60% of biomarker-positive patients would still qualify."
+    "reasoning": "Across these EoE trials, common exclusions target alternative eosinophilia etiologies, recent steroid use, PPI-response requirements, and standard safety/consent criteria (age, pregnancy, coagulation, endoscopy tolerance). These are moderately restrictive but affect only a subset of the biomarker-positive population, yielding an estimated 55-65% pass rate."
   },
   "evidence": {
     "competing_trials": 20,
@@ -81,6 +87,1164 @@
     },
     "tissue": "esophageal mucosa",
     "uncertainty": 0.3
+  },
+  "interpretability": {
+    "assumptions": [
+      {
+        "basis": "Share of eosinophilic esophagitis patients carrying \"esophageal eosinophil count >= 15/hpf on biopsy\" — supplied by the thesis and echoed verbatim, never inferred by this module.",
+        "id": "assumption.prevalence_in_disease",
+        "path": "input.biomarker_population.prevalence_in_disease",
+        "synthetic": false,
+        "unit": "fraction",
+        "value": 0.85
+      },
+      {
+        "basis": "Across these EoE trials, common exclusions target alternative eosinophilia etiologies, recent steroid use, PPI-response requirements, and standard safety/consent criteria (age, pregnancy, coagulation, endoscopy tolerance). These are moderately restrictive but affect only a subset of the biomarker-positive population, yielding an estimated 55-65% pass rate. Median of 3 language-model reads of real precedent I/E prose — a judgement, not arithmetic; treat as ASSUMED-grade.",
+        "id": "assumption.eligibility_multiplier",
+        "path": "output.eligibility.multiplier",
+        "synthetic": false,
+        "unit": "fraction",
+        "value": 0.6
+      },
+      {
+        "basis": "Thesis-predicted standardized effect size for the primary endpoint; drives the two-arm powering formula.",
+        "id": "assumption.effect_size",
+        "path": "input.endpoint.expected_effect_size",
+        "synthetic": false,
+        "unit": "Cohen's d",
+        "value": 0.8
+      },
+      {
+        "basis": "Each concurrently recruiting competitor takes this share of the patient pool: penalty = 1 / (1 + share × competitors).",
+        "id": "assumption.competition_share",
+        "path": "model.constants.competition_share",
+        "synthetic": false,
+        "unit": "fraction",
+        "value": 0.08
+      },
+      {
+        "basis": "Below this, sites pre-screen for the marker instead of waiting on clinic flow, so velocity narrowing saturates; the residual low-prevalence cost is reported as screens per enrollee, never hidden.",
+        "id": "assumption.narrowing_floor",
+        "path": "model.constants.narrowing_floor",
+        "synthetic": false,
+        "unit": "fraction",
+        "value": 0.1
+      },
+      {
+        "basis": "At or under this many simulated months a design enrols comfortably (score 1, FEASIBLE).",
+        "id": "assumption.good_months",
+        "path": "model.constants.good_months",
+        "synthetic": false,
+        "unit": "months",
+        "value": 18
+      },
+      {
+        "basis": "At or beyond this many simulated months a sponsor treats enrolment as infeasible (score 0, INFEASIBLE_TRIAL_DESIGN).",
+        "id": "assumption.infeasible_months",
+        "path": "model.constants.infeasible_months",
+        "synthetic": false,
+        "unit": "months",
+        "value": 48
+      },
+      {
+        "basis": "Real trials over-enrol against dropout and non-evaluable patients; the powering formula inflates N by this factor.",
+        "id": "assumption.dropout_inflation",
+        "path": "model.constants.dropout_inflation",
+        "synthetic": false,
+        "unit": "ratio",
+        "value": 1.3
+      },
+      {
+        "basis": "Textbook two-arm approximation n per arm ≈ 16/d² at 80% power, alpha 0.05 two-sided.",
+        "id": "assumption.powering_constant",
+        "path": "model.constants.powering_constant",
+        "synthetic": false,
+        "unit": "dimensionless",
+        "value": 16
+      },
+      {
+        "basis": "Required-N fallback when the thesis has no effect size and precedents carry no enrolment counts.",
+        "id": "assumption.default_required_n",
+        "path": "model.constants.default_required_n",
+        "synthetic": false,
+        "unit": "patients",
+        "value": 200
+      },
+      {
+        "basis": "Programme-minimum site count: used when precedent is too thin, and as the lower clamp on the precedent-derived estimate — precedent can raise the site count, never talk a sponsor below the minimum.",
+        "id": "assumption.default_sites",
+        "path": "model.constants.default_sites",
+        "synthetic": false,
+        "unit": "sites",
+        "value": 40
+      },
+      {
+        "basis": "Upper clamp on the precedent-derived site count.",
+        "id": "assumption.max_sites",
+        "path": "model.constants.max_sites",
+        "synthetic": false,
+        "unit": "sites",
+        "value": 250
+      },
+      {
+        "basis": "Enrolment velocity assumed when no precedent velocity is computable. Not applied in this run (precedent velocity was available).",
+        "id": "assumption.fallback_velocity",
+        "path": "model.constants.fallback_velocity",
+        "synthetic": false,
+        "unit": "patients/site-month",
+        "value": 0.5
+      },
+      {
+        "basis": "Language-model reads per eligibility assessment; the median multiplier is used to pin sampling drift.",
+        "id": "assumption.eligibility_samples",
+        "path": "model.constants.eligibility_samples",
+        "synthetic": false,
+        "unit": "samples",
+        "value": 3
+      },
+      {
+        "basis": "Registry page size for recruiting/stopped searches; counts are page-scaled by total/page so crowded indications are not undercounted.",
+        "id": "assumption.search_page_size",
+        "path": "model.constants.search_page_size",
+        "synthetic": false,
+        "unit": "trials",
+        "value": 100
+      },
+      {
+        "basis": "Registry page size for the completed-precedent pool (a single page of 50 produced measurably unstable velocities).",
+        "id": "assumption.precedent_page_size",
+        "path": "model.constants.precedent_page_size",
+        "synthetic": false,
+        "unit": "trials",
+        "value": 300
+      },
+      {
+        "basis": "waterfall_delta = round((score − 0.5) × 24): up to ±12 points around a neutral 0.5 score.",
+        "id": "assumption.waterfall_scale",
+        "path": "model.constants.waterfall_scale",
+        "synthetic": false,
+        "unit": "points",
+        "value": 24
+      }
+    ],
+    "counterfactuals": [],
+    "evidence": [
+      {
+        "claim": "40 completed interventional precedent trials in eosinophilic esophagitis (page sampled from 84 registered) back the velocity, N, and site anchors.",
+        "grade": "MODERATE",
+        "id": "evidence.registry.completed_search",
+        "locator": null,
+        "quote": null,
+        "source_id": "clinicaltrials.gov/api/v2 query.cond=\"eosinophilic esophagitis\" status=COMPLETED pageSize=300 firstPosted<=2018-01-01",
+        "source_type": "registry",
+        "source_url": null,
+        "synthetic": false
+      },
+      {
+        "claim": "~20 interventional trials actively recruiting eosinophilic esophagitis at the evidence horizon (page-scaled registry count) compete for the same patients.",
+        "grade": "MODERATE",
+        "id": "evidence.registry.competing_search",
+        "locator": null,
+        "quote": null,
+        "source_id": "clinicaltrials.gov/api/v2 query.cond=\"eosinophilic esophagitis\" firstPosted<=2018-01-01 pageSize=500, interventional and started<=2018-01-01<primary completion",
+        "source_type": "registry",
+        "source_url": null,
+        "synthetic": false
+      },
+      {
+        "claim": "Completed interventional precedent trial in eosinophilic esophagitis; part of the pool anchoring observed enrollment velocity, precedent N, and site counts.",
+        "grade": "MODERATE",
+        "id": "evidence.precedent.NCT02227836",
+        "locator": "registry fields: enrollment, locations, start/primary-completion dates",
+        "quote": null,
+        "source_id": "NCT02227836",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT02227836",
+        "synthetic": false
+      },
+      {
+        "claim": "Completed interventional precedent trial in eosinophilic esophagitis; part of the pool anchoring observed enrollment velocity, precedent N, and site counts.",
+        "grade": "MODERATE",
+        "id": "evidence.precedent.NCT00961233",
+        "locator": "registry fields: enrollment, locations, start/primary-completion dates",
+        "quote": null,
+        "source_id": "NCT00961233",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT00961233",
+        "synthetic": false
+      },
+      {
+        "claim": "Completed interventional precedent trial in eosinophilic esophagitis; part of the pool anchoring observed enrollment velocity, precedent N, and site counts.",
+        "grade": "MODERATE",
+        "id": "evidence.precedent.NCT02038894",
+        "locator": "registry fields: enrollment, locations, start/primary-completion dates",
+        "quote": null,
+        "source_id": "NCT02038894",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT02038894",
+        "synthetic": false
+      },
+      {
+        "claim": "Completed interventional precedent trial in eosinophilic esophagitis; part of the pool anchoring observed enrollment velocity, precedent N, and site counts.",
+        "grade": "MODERATE",
+        "id": "evidence.precedent.NCT02353078",
+        "locator": "registry fields: enrollment, locations, start/primary-completion dates",
+        "quote": null,
+        "source_id": "NCT02353078",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT02353078",
+        "synthetic": false
+      },
+      {
+        "claim": "Completed interventional precedent trial in eosinophilic esophagitis; part of the pool anchoring observed enrollment velocity, precedent N, and site counts.",
+        "grade": "MODERATE",
+        "id": "evidence.precedent.NCT00895817",
+        "locator": "registry fields: enrollment, locations, start/primary-completion dates",
+        "quote": null,
+        "source_id": "NCT00895817",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT00895817",
+        "synthetic": false
+      },
+      {
+        "claim": "Completed interventional precedent trial in eosinophilic esophagitis; part of the pool anchoring observed enrollment velocity, precedent N, and site counts.",
+        "grade": "MODERATE",
+        "id": "evidence.precedent.NCT02125851",
+        "locator": "registry fields: enrollment, locations, start/primary-completion dates",
+        "quote": null,
+        "source_id": "NCT02125851",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT02125851",
+        "synthetic": false
+      },
+      {
+        "claim": "Completed interventional precedent trial in eosinophilic esophagitis; part of the pool anchoring observed enrollment velocity, precedent N, and site counts.",
+        "grade": "MODERATE",
+        "id": "evidence.precedent.NCT01386112",
+        "locator": "registry fields: enrollment, locations, start/primary-completion dates",
+        "quote": null,
+        "source_id": "NCT01386112",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT01386112",
+        "synthetic": false
+      },
+      {
+        "claim": "Completed interventional precedent trial in eosinophilic esophagitis; part of the pool anchoring observed enrollment velocity, precedent N, and site counts.",
+        "grade": "MODERATE",
+        "id": "evidence.precedent.NCT00638456",
+        "locator": "registry fields: enrollment, locations, start/primary-completion dates",
+        "quote": null,
+        "source_id": "NCT00638456",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT00638456",
+        "synthetic": false
+      },
+      {
+        "claim": "Completed interventional precedent trial in eosinophilic esophagitis; part of the pool anchoring observed enrollment velocity, precedent N, and site counts.",
+        "grade": "MODERATE",
+        "id": "evidence.precedent.NCT00358449",
+        "locator": "registry fields: enrollment, locations, start/primary-completion dates",
+        "quote": null,
+        "source_id": "NCT00358449",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT00358449",
+        "synthetic": false
+      },
+      {
+        "claim": "Completed interventional precedent trial in eosinophilic esophagitis; part of the pool anchoring observed enrollment velocity, precedent N, and site counts.",
+        "grade": "MODERATE",
+        "id": "evidence.precedent.NCT00762073",
+        "locator": "registry fields: enrollment, locations, start/primary-completion dates",
+        "quote": null,
+        "source_id": "NCT00762073",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT00762073",
+        "synthetic": false
+      },
+      {
+        "claim": "Published inclusion/exclusion criteria for a real eosinophilic esophagitis trial; the eligibility pass-rate estimate rests on this prose.",
+        "grade": "MODERATE",
+        "id": "evidence.criteria.NCT02227836",
+        "locator": "registry field: eligibilityCriteria",
+        "quote": null,
+        "source_id": "NCT02227836",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT02227836",
+        "synthetic": false
+      },
+      {
+        "claim": "Published inclusion/exclusion criteria for a real eosinophilic esophagitis trial; the eligibility pass-rate estimate rests on this prose.",
+        "grade": "MODERATE",
+        "id": "evidence.criteria.NCT00961233",
+        "locator": "registry field: eligibilityCriteria",
+        "quote": null,
+        "source_id": "NCT00961233",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT00961233",
+        "synthetic": false
+      },
+      {
+        "claim": "Published inclusion/exclusion criteria for a real eosinophilic esophagitis trial; the eligibility pass-rate estimate rests on this prose.",
+        "grade": "MODERATE",
+        "id": "evidence.criteria.NCT02353078",
+        "locator": "registry field: eligibilityCriteria",
+        "quote": null,
+        "source_id": "NCT02353078",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT02353078",
+        "synthetic": false
+      },
+      {
+        "claim": "Published inclusion/exclusion criteria for a real eosinophilic esophagitis trial; the eligibility pass-rate estimate rests on this prose.",
+        "grade": "MODERATE",
+        "id": "evidence.criteria.NCT00895817",
+        "locator": "registry field: eligibilityCriteria",
+        "quote": null,
+        "source_id": "NCT00895817",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT00895817",
+        "synthetic": false
+      },
+      {
+        "claim": "Terminated/withdrawn trial in eosinophilic esophagitis; the registry states why it stopped.",
+        "grade": "HIGH",
+        "id": "evidence.failed.NCT01458418",
+        "locator": "registry field: whyStopped",
+        "quote": "Inability to complete enrollment due to difficulty in finding subjects",
+        "source_id": "NCT01458418",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT01458418",
+        "synthetic": false
+      },
+      {
+        "claim": "Terminated/withdrawn trial in eosinophilic esophagitis; the registry states why it stopped.",
+        "grade": "HIGH",
+        "id": "evidence.failed.NCT02314455",
+        "locator": "registry field: whyStopped",
+        "quote": "Early analysis showed negative results. It was decided to halt the study.",
+        "source_id": "NCT02314455",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT02314455",
+        "synthetic": false
+      },
+      {
+        "claim": "Terminated/withdrawn trial in eosinophilic esophagitis; the registry states why it stopped.",
+        "grade": "HIGH",
+        "id": "evidence.failed.NCT01479231",
+        "locator": "registry field: whyStopped",
+        "quote": "Souces of funding have been terminated",
+        "source_id": "NCT01479231",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT01479231",
+        "synthetic": false
+      },
+      {
+        "claim": "Terminated/withdrawn trial in eosinophilic esophagitis; the registry states why it stopped.",
+        "grade": "HIGH",
+        "id": "evidence.failed.NCT01404832",
+        "locator": "registry field: whyStopped",
+        "quote": "Inadequate recruitment",
+        "source_id": "NCT01404832",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT01404832",
+        "synthetic": false
+      },
+      {
+        "claim": "Terminated/withdrawn trial in eosinophilic esophagitis; the registry states why it stopped.",
+        "grade": "HIGH",
+        "id": "evidence.failed.NCT01585103",
+        "locator": "registry field: whyStopped",
+        "quote": "Device was recalled by company",
+        "source_id": "NCT01585103",
+        "source_type": "trial",
+        "source_url": "https://clinicaltrials.gov/study/NCT01585103",
+        "synthetic": false
+      }
+    ],
+    "extensions": {
+      "as_of_date": "2018-01-01",
+      "data_source": {
+        "mode": "live",
+        "registry": "clinicaltrials.gov API v2"
+      },
+      "eligibility_drivers": [
+        "Exclusion of other causes of esophageal eosinophilia (Crohn's, Churg-Strauss, achalasia, hypereosinophilic syndrome)",
+        "Requirement for prior PPI trial failure or persistent eosinophilia after PPI therapy",
+        "Recent topical/systemic steroid use exclusion",
+        "Age restrictions (typically 18+)",
+        "Pregnancy/lactation exclusion",
+        "Coagulation abnormalities or contraindications to endoscopy/sedation",
+        "Inability to consent or complete study procedures (language, cognitive issues)"
+      ],
+      "eligibility_llm": {
+        "aggregation": "median",
+        "model": "claude-sonnet-5",
+        "samples": 3,
+        "seed": null
+      },
+      "engine": {
+        "name": "clinical-simulation",
+        "version": "1.0.0"
+      },
+      "feasibility_thresholds": {
+        "good_months": 18,
+        "infeasible_months": 48
+      }
+    },
+    "headline": {
+      "basis": ["OBSERVED", "INFERRED", "MODELED"],
+      "plain_language": "Enrolling 88 patients at 40 sites is simulated to take 15 months — within the 18-month comfort threshold.",
+      "result": "FEASIBLE",
+      "status": "SUPPORTED",
+      "title": "Trial recruitability — dupilumab in eosinophilic esophagitis"
+    },
+    "limitations": [
+      {
+        "code": "SIMULATED_NOT_OBSERVED",
+        "field_path": "output.simulated_months_to_enroll",
+        "message": "Every number in this result is SIMULATED — a model output, never an observed enrolment. The field names say so on purpose; keep the label in any UI.",
+        "severity": "INFO"
+      },
+      {
+        "code": "ENROLLMENT_DURATION_NOT_LAUNCH_DELAY",
+        "field_path": "output.simulated_months_to_enroll",
+        "message": "Enrollment duration is not automatically equivalent to launch delay. Consumers pricing programs must derive delay (months beyond their own plan) from their baseline; these months are a recruitment forecast, not a program schedule.",
+        "severity": "INFO"
+      },
+      {
+        "code": "SCORE_IS_HEURISTIC",
+        "field_path": "output.score",
+        "message": "score is a heuristic operational-recruitability index (linear between the 18- and 48-month thresholds). It is NOT a probability, and mapping it — or waterfall_delta — to probability of approval is a category error.",
+        "severity": "INFO"
+      },
+      {
+        "code": "ELIGIBILITY_IS_LLM_JUDGMENT",
+        "field_path": "output.eligibility.multiplier",
+        "message": "The eligibility multiplier is a language-model judgement over real precedent I/E prose (median of 3 reads) — treat it as ASSUMED-grade, not measured. The cited NCT ids are checkable on clinicaltrials.gov.",
+        "severity": "WARNING"
+      },
+      {
+        "code": "ELIGIBILITY_HORIZON_UNSEALED",
+        "field_path": "output.eligibility.multiplier",
+        "message": "The 2018-01-01 evidence horizon filters every registry input, but the language model reading the I/E prose cannot have its knowledge sealed to 2018-01-01 — this is the one open channel in retrospective runs.",
+        "severity": "WARNING"
+      },
+      {
+        "code": "COUNTERFACTUAL_NOT_APPLICABLE",
+        "field_path": "output.counterfactual",
+        "message": "The design already enrols comfortably (≤18 simulated months); there is nothing to rescue, so no counterfactual was solved.",
+        "severity": "INFO"
+      }
+    ],
+    "lineage": [
+      {
+        "input_paths": [
+          "input.disease.name",
+          "input.biomarker_population.prevalence_in_disease",
+          "input.endpoint.expected_effect_size",
+          "input.as_of_date"
+        ],
+        "output_path": "output.simulated_months_to_enroll",
+        "transformation": "required_n / (sites × base_velocity × max(prevalence × eligibility_multiplier, 0.1) × 1/(1 + 0.08 × competing_trials)), rounded up — every factor derived from registry searches on the disease name (horizon-filtered when as_of_date is set)"
+      },
+      {
+        "input_paths": [
+          "input.endpoint.expected_effect_size",
+          "input.disease.name"
+        ],
+        "output_path": "output.required_n",
+        "transformation": "phase-3 precedent median (5 trials) floors the effect size d=0.8 estimate of 65 (see step.sample_size and step.powering)"
+      },
+      {
+        "input_paths": [
+          "input.disease.name",
+          "input.biomarker_population.marker",
+          "input.endpoint.name"
+        ],
+        "output_path": "output.eligibility.multiplier",
+        "transformation": "language-model read of precedent inclusion/exclusion prose (median of 3 samples)"
+      },
+      {
+        "input_paths": ["input.disease.name", "input.as_of_date"],
+        "output_path": "output.evidence.competing_trials",
+        "transformation": "page-scaled registry count of interventional trials actively recruiting the condition"
+      },
+      {
+        "input_paths": ["input.disease.name"],
+        "output_path": "output.sites",
+        "transformation": "site count with basis \"precedent\" (see step.site_count)"
+      },
+      {
+        "input_paths": ["input.biomarker_population.prevalence_in_disease"],
+        "output_path": "output.screens_per_enrollee",
+        "transformation": "round(1 / max(prevalence × eligibility_multiplier, 0.0001))"
+      },
+      {
+        "input_paths": [
+          "input.disease.name",
+          "input.biomarker_population.prevalence_in_disease",
+          "input.endpoint.expected_effect_size",
+          "input.as_of_date"
+        ],
+        "output_path": "output.score",
+        "transformation": "linear ramp on simulated_months_to_enroll: 1 at ≤18 months to 0 at ≥48"
+      },
+      {
+        "input_paths": [
+          "input.disease.name",
+          "input.biomarker_population.prevalence_in_disease",
+          "input.endpoint.expected_effect_size",
+          "input.as_of_date"
+        ],
+        "output_path": "output.waterfall_delta",
+        "transformation": "round((score − 0.5) × 24)"
+      },
+      {
+        "input_paths": [
+          "input.disease.name",
+          "input.biomarker_population.prevalence_in_disease",
+          "input.endpoint.expected_effect_size",
+          "input.as_of_date"
+        ],
+        "output_path": "output.interpretability.headline.result",
+        "transformation": "threshold bucketing of simulated_months_to_enroll (≤18 FEASIBLE; <48 FEASIBLE_WITH_RISK; ≥48 INFEASIBLE_TRIAL_DESIGN)"
+      }
+    ],
+    "metrics": [
+      {
+        "assumption_ids": [
+          "assumption.prevalence_in_disease",
+          "assumption.eligibility_multiplier",
+          "assumption.competition_share",
+          "assumption.narrowing_floor"
+        ],
+        "direction": "negative",
+        "display": "15 months (simulated)",
+        "evidence_ids": [
+          "evidence.registry.completed_search",
+          "evidence.registry.competing_search",
+          "evidence.precedent.NCT02227836",
+          "evidence.precedent.NCT00961233",
+          "evidence.precedent.NCT02038894",
+          "evidence.precedent.NCT02353078",
+          "evidence.precedent.NCT00895817",
+          "evidence.precedent.NCT02125851",
+          "evidence.precedent.NCT01386112",
+          "evidence.precedent.NCT00638456",
+          "evidence.precedent.NCT00358449",
+          "evidence.precedent.NCT00762073"
+        ],
+        "id": "metric.simulated_months_to_enroll",
+        "label": "Simulated months to enroll",
+        "meaning": "Modeled months to enroll 88 patients at 40 sites. SIMULATED — a model output, never an observed enrolment; and enrollment duration is not automatically equivalent to launch delay.",
+        "unit": "months",
+        "value": 15
+      },
+      {
+        "assumption_ids": [
+          "assumption.good_months",
+          "assumption.infeasible_months"
+        ],
+        "direction": "positive",
+        "display": "1.00 of 1 (heuristic)",
+        "evidence_ids": [],
+        "id": "metric.recruitability_score",
+        "label": "Recruitability score (heuristic)",
+        "meaning": "Heuristic operational-recruitability index: 1 at ≤18 simulated months, 0 at ≥48, linear between. It is not a probability of any event — reading it as probability of approval is a category error.",
+        "unit": "score",
+        "value": 1
+      },
+      {
+        "assumption_ids": [
+          "assumption.effect_size",
+          "assumption.powering_constant",
+          "assumption.dropout_inflation"
+        ],
+        "direction": "negative",
+        "display": "88 patients",
+        "evidence_ids": [
+          "evidence.registry.completed_search",
+          "evidence.precedent.NCT02227836",
+          "evidence.precedent.NCT00961233",
+          "evidence.precedent.NCT02038894",
+          "evidence.precedent.NCT02353078",
+          "evidence.precedent.NCT00895817",
+          "evidence.precedent.NCT02125851",
+          "evidence.precedent.NCT01386112",
+          "evidence.precedent.NCT00638456",
+          "evidence.precedent.NCT00358449",
+          "evidence.precedent.NCT00762073"
+        ],
+        "id": "metric.required_n",
+        "label": "Required N",
+        "meaning": "Patients to enroll. Derivation: phase-3 precedent median (5 trials) floors the effect size d=0.8 estimate of 65.",
+        "unit": "patients",
+        "value": 88
+      },
+      {
+        "assumption_ids": ["assumption.default_sites", "assumption.max_sites"],
+        "direction": "neutral",
+        "display": "40 sites",
+        "evidence_ids": [
+          "evidence.registry.completed_search",
+          "evidence.precedent.NCT02227836",
+          "evidence.precedent.NCT00961233",
+          "evidence.precedent.NCT02038894",
+          "evidence.precedent.NCT02353078",
+          "evidence.precedent.NCT00895817",
+          "evidence.precedent.NCT02125851",
+          "evidence.precedent.NCT01386112",
+          "evidence.precedent.NCT00638456",
+          "evidence.precedent.NCT00358449",
+          "evidence.precedent.NCT00762073"
+        ],
+        "id": "metric.sites",
+        "label": "Sites",
+        "meaning": "Site count used by the simulation (basis: precedent).",
+        "unit": "sites",
+        "value": 40
+      },
+      {
+        "assumption_ids": [
+          "assumption.prevalence_in_disease",
+          "assumption.eligibility_multiplier"
+        ],
+        "direction": "negative",
+        "display": "~2 screened per enrollee",
+        "evidence_ids": [
+          "evidence.criteria.NCT02227836",
+          "evidence.criteria.NCT00961233",
+          "evidence.criteria.NCT02353078",
+          "evidence.criteria.NCT00895817"
+        ],
+        "id": "metric.screens_per_enrollee",
+        "label": "Screening burden",
+        "meaning": "Disease patients screened per enrolled patient, 1/(prevalence × eligibility). The active-screening floor keeps months finite at low prevalence; this is where that cost actually lands.",
+        "unit": "patients/enrollee",
+        "value": 2
+      },
+      {
+        "assumption_ids": [],
+        "direction": "positive",
+        "display": "0.80 patients/site/enrolling-month",
+        "evidence_ids": [
+          "evidence.registry.completed_search",
+          "evidence.precedent.NCT02227836",
+          "evidence.precedent.NCT00961233",
+          "evidence.precedent.NCT02038894",
+          "evidence.precedent.NCT02353078",
+          "evidence.precedent.NCT00895817",
+          "evidence.precedent.NCT02125851",
+          "evidence.precedent.NCT01386112",
+          "evidence.precedent.NCT00638456",
+          "evidence.precedent.NCT00358449",
+          "evidence.precedent.NCT00762073"
+        ],
+        "id": "metric.precedent_velocity",
+        "label": "Precedent enrollment velocity",
+        "meaning": "Median observed enrolment velocity across 39 completed precedent trials, with each registry window corrected for the trial's own endpoint follow-up.",
+        "unit": "patients/site-month",
+        "value": 0.7993954924765097
+      },
+      {
+        "assumption_ids": [
+          "assumption.search_page_size",
+          "assumption.competition_share"
+        ],
+        "direction": "negative",
+        "display": "~20 competing trials",
+        "evidence_ids": ["evidence.registry.competing_search"],
+        "id": "metric.competing_trials",
+        "label": "Competing recruiting trials",
+        "meaning": "Interventional trials actively consenting the same population; each takes an equal share of enrolment velocity in the model.",
+        "unit": "trials",
+        "value": 20
+      },
+      {
+        "assumption_ids": [],
+        "direction": "neutral",
+        "display": "30 patients",
+        "evidence_ids": [
+          "evidence.registry.completed_search",
+          "evidence.precedent.NCT02227836",
+          "evidence.precedent.NCT00961233",
+          "evidence.precedent.NCT02038894",
+          "evidence.precedent.NCT02353078",
+          "evidence.precedent.NCT00895817",
+          "evidence.precedent.NCT02125851",
+          "evidence.precedent.NCT01386112",
+          "evidence.precedent.NCT00638456",
+          "evidence.precedent.NCT00358449",
+          "evidence.precedent.NCT00762073"
+        ],
+        "id": "metric.precedent_median_n",
+        "label": "Precedent median N",
+        "meaning": "Median enrolment of comparable completed trials — the reality check printed beside required_n. Null when no precedent carries counts.",
+        "unit": "patients",
+        "value": 30
+      },
+      {
+        "assumption_ids": [],
+        "direction": "neutral",
+        "display": "88 patients",
+        "evidence_ids": [
+          "evidence.registry.completed_search",
+          "evidence.precedent.NCT02227836",
+          "evidence.precedent.NCT00961233",
+          "evidence.precedent.NCT02038894",
+          "evidence.precedent.NCT02353078",
+          "evidence.precedent.NCT00895817",
+          "evidence.precedent.NCT02125851",
+          "evidence.precedent.NCT01386112",
+          "evidence.precedent.NCT00638456",
+          "evidence.precedent.NCT00358449",
+          "evidence.precedent.NCT00762073"
+        ],
+        "id": "metric.phase3_median_n",
+        "label": "Phase-3 precedent median N",
+        "meaning": "Median N of phase-3 precedents — the registrational-reality anchor that can floor required_n. Null when none exist.",
+        "unit": "patients",
+        "value": 88
+      },
+      {
+        "assumption_ids": [
+          "assumption.waterfall_scale",
+          "assumption.good_months",
+          "assumption.infeasible_months"
+        ],
+        "direction": "positive",
+        "display": "+12 points",
+        "evidence_ids": [],
+        "id": "metric.waterfall_delta",
+        "label": "Waterfall contribution",
+        "meaning": "Signed contribution to the thesis's evidence waterfall, derived from the heuristic score. Not a probability and not an approval-odds adjustment.",
+        "unit": "points",
+        "value": 12
+      }
+    ],
+    "schema_version": "1.0.0",
+    "steps": [
+      {
+        "assumption_ids": ["assumption.precedent_page_size"],
+        "evidence_ids": [
+          "evidence.registry.completed_search",
+          "evidence.precedent.NCT02227836",
+          "evidence.precedent.NCT00961233",
+          "evidence.precedent.NCT02038894",
+          "evidence.precedent.NCT02353078",
+          "evidence.precedent.NCT00895817",
+          "evidence.precedent.NCT02125851",
+          "evidence.precedent.NCT01386112",
+          "evidence.precedent.NCT00638456",
+          "evidence.precedent.NCT00358449",
+          "evidence.precedent.NCT00762073"
+        ],
+        "formula": null,
+        "id": "step.precedent_pool",
+        "inputs": [
+          {
+            "path": "input.disease.name",
+            "unit": null,
+            "value": "eosinophilic esophagitis"
+          },
+          {
+            "path": "input.as_of_date",
+            "unit": null,
+            "value": "2018-01-01"
+          }
+        ],
+        "label": "Gather completed precedent trials",
+        "method": "ClinicalTrials.gov API v2 search: completed interventional trials in the condition, horizon-filtered when as_of_date is set",
+        "result": {
+          "unit": "trials",
+          "value": 40
+        }
+      },
+      {
+        "assumption_ids": [],
+        "evidence_ids": [
+          "evidence.registry.completed_search",
+          "evidence.precedent.NCT02227836",
+          "evidence.precedent.NCT00961233",
+          "evidence.precedent.NCT02038894",
+          "evidence.precedent.NCT02353078",
+          "evidence.precedent.NCT00895817",
+          "evidence.precedent.NCT02125851",
+          "evidence.precedent.NCT01386112",
+          "evidence.precedent.NCT00638456",
+          "evidence.precedent.NCT00358449",
+          "evidence.precedent.NCT00762073"
+        ],
+        "formula": "median(enrollment / sites / enrolling_months) over usable precedents",
+        "id": "step.velocity",
+        "inputs": [
+          {
+            "path": "model.velocity_sample_count",
+            "unit": "trials",
+            "value": 39
+          }
+        ],
+        "label": "Observed enrollment velocity",
+        "method": "median patients/site/enrolling-month across usable precedents, each registry window corrected for its own endpoint follow-up",
+        "result": {
+          "unit": "patients/site-month",
+          "value": 0.7993954924765097
+        }
+      },
+      {
+        "assumption_ids": ["assumption.eligibility_samples"],
+        "evidence_ids": [
+          "evidence.criteria.NCT02227836",
+          "evidence.criteria.NCT00961233",
+          "evidence.criteria.NCT02353078",
+          "evidence.criteria.NCT00895817"
+        ],
+        "formula": null,
+        "id": "step.eligibility",
+        "inputs": [
+          {
+            "path": "input.biomarker_population.marker",
+            "unit": null,
+            "value": "esophageal eosinophil count >= 15/hpf on biopsy"
+          },
+          {
+            "path": "output.eligibility.cited_trials",
+            "unit": "trials",
+            "value": 4
+          }
+        ],
+        "label": "Eligibility pass rate",
+        "method": "median of 3 claude-sonnet-5 reads of real precedent inclusion/exclusion prose — the one judgement step; drivers and reasoning are preserved verbatim in output.eligibility",
+        "result": {
+          "unit": "fraction",
+          "value": 0.6
+        }
+      },
+      {
+        "assumption_ids": [
+          "assumption.prevalence_in_disease",
+          "assumption.eligibility_multiplier",
+          "assumption.narrowing_floor"
+        ],
+        "evidence_ids": [],
+        "formula": "max(prevalence × eligibility_multiplier, 0.1)",
+        "id": "step.narrowing",
+        "inputs": [
+          {
+            "path": "input.biomarker_population.prevalence_in_disease",
+            "unit": "fraction",
+            "value": 0.85
+          },
+          {
+            "path": "output.eligibility.multiplier",
+            "unit": "fraction",
+            "value": 0.6
+          }
+        ],
+        "label": "Biomarker + eligibility narrowing",
+        "method": "floored product: below the floor, sites pre-screen for the marker rather than wait on clinic flow",
+        "result": {
+          "unit": "fraction",
+          "value": 0.51
+        }
+      },
+      {
+        "assumption_ids": [
+          "assumption.prevalence_in_disease",
+          "assumption.eligibility_multiplier"
+        ],
+        "evidence_ids": [
+          "evidence.criteria.NCT02227836",
+          "evidence.criteria.NCT00961233",
+          "evidence.criteria.NCT02353078",
+          "evidence.criteria.NCT00895817"
+        ],
+        "formula": "round(1 / max(prevalence × eligibility_multiplier, 0.0001))",
+        "id": "step.screening_burden",
+        "inputs": [
+          {
+            "path": "input.biomarker_population.prevalence_in_disease",
+            "unit": "fraction",
+            "value": 0.85
+          },
+          {
+            "path": "output.eligibility.multiplier",
+            "unit": "fraction",
+            "value": 0.6
+          }
+        ],
+        "label": "Screening burden",
+        "method": "unfloored inverse of the narrowing product — where the low-prevalence cost lands when the velocity floor applies",
+        "result": {
+          "unit": "patients/enrollee",
+          "value": 2
+        }
+      },
+      {
+        "assumption_ids": [
+          "assumption.competition_share",
+          "assumption.search_page_size"
+        ],
+        "evidence_ids": ["evidence.registry.competing_search"],
+        "formula": "1 / (1 + 0.08 × competing_trials)",
+        "id": "step.competition",
+        "inputs": [
+          {
+            "path": "output.evidence.competing_trials",
+            "unit": "trials",
+            "value": 20
+          }
+        ],
+        "label": "Competition penalty",
+        "method": "each concurrently recruiting interventional trial takes an equal share of the patient pool",
+        "result": {
+          "unit": "fraction",
+          "value": 0.3846153846153846
+        }
+      },
+      {
+        "assumption_ids": [
+          "assumption.effect_size",
+          "assumption.powering_constant",
+          "assumption.dropout_inflation"
+        ],
+        "evidence_ids": [],
+        "formula": "ceil((16 / d²) × 2 × 1.3)",
+        "id": "step.sample_size",
+        "inputs": [
+          {
+            "path": "input.endpoint.expected_effect_size",
+            "unit": "Cohen's d",
+            "value": 0.8
+          }
+        ],
+        "label": "Base sample size",
+        "method": "textbook two-arm powering from the predicted effect size (80% power, alpha 0.05 two-sided), inflated for dropout",
+        "result": {
+          "unit": "patients",
+          "value": 65
+        }
+      },
+      {
+        "assumption_ids": [],
+        "evidence_ids": [
+          "evidence.registry.completed_search",
+          "evidence.precedent.NCT02227836",
+          "evidence.precedent.NCT00961233",
+          "evidence.precedent.NCT02038894",
+          "evidence.precedent.NCT02353078",
+          "evidence.precedent.NCT00895817",
+          "evidence.precedent.NCT02125851",
+          "evidence.precedent.NCT01386112",
+          "evidence.precedent.NCT00638456",
+          "evidence.precedent.NCT00358449",
+          "evidence.precedent.NCT00762073"
+        ],
+        "formula": "max(base_n, ceil(phase3_median_n)) when ≥3 phase-3 precedents",
+        "id": "step.powering",
+        "inputs": [
+          {
+            "path": "model.required_n_base",
+            "unit": "patients",
+            "value": 65
+          },
+          {
+            "path": "output.phase3_median_n",
+            "unit": "patients",
+            "value": 88
+          },
+          {
+            "path": "model.phase3_precedent_count",
+            "unit": "trials",
+            "value": 5
+          }
+        ],
+        "label": "Required N (registrational floor)",
+        "method": "phase-3 precedent median (5 trials) floors the base estimate — history says programmes at this indication's registrational stage did not run smaller",
+        "result": {
+          "unit": "patients",
+          "value": 88
+        }
+      },
+      {
+        "id": "step.site_count",
+        "label": "Site count",
+        "result": {
+          "unit": "sites",
+          "value": 40
+        },
+        "assumption_ids": ["assumption.default_sites", "assumption.max_sites"],
+        "evidence_ids": [
+          "evidence.registry.completed_search",
+          "evidence.precedent.NCT02227836",
+          "evidence.precedent.NCT00961233",
+          "evidence.precedent.NCT02038894",
+          "evidence.precedent.NCT02353078",
+          "evidence.precedent.NCT00895817",
+          "evidence.precedent.NCT02125851",
+          "evidence.precedent.NCT01386112",
+          "evidence.precedent.NCT00638456",
+          "evidence.precedent.NCT00358449",
+          "evidence.precedent.NCT00762073"
+        ],
+        "formula": "clamp(round(p75(at-scale precedent site counts)), 40, 250)",
+        "inputs": [
+          {
+            "path": "output.required_n",
+            "unit": "patients",
+            "value": 88
+          }
+        ],
+        "method": "75th percentile of site counts among precedents that enrolled ≥ required_n/2 (a sponsor sizes like the upper quartile of at-scale trials), clamped to the programme range"
+      },
+      {
+        "assumption_ids": [],
+        "evidence_ids": [],
+        "formula": "base_velocity × narrowing × competition_penalty",
+        "id": "step.effective_velocity",
+        "inputs": [
+          {
+            "path": "model.base_velocity",
+            "unit": "patients/site-month",
+            "value": 0.7993954924765097
+          },
+          {
+            "path": "model.narrowing",
+            "unit": "fraction",
+            "value": 0.51
+          },
+          {
+            "path": "model.competition_penalty",
+            "unit": "fraction",
+            "value": 0.3846153846153846
+          }
+        ],
+        "label": "Effective per-site velocity",
+        "method": "product of the velocity, narrowing, and competition terms",
+        "result": {
+          "unit": "patients/site-month",
+          "value": 0.15680450044731534
+        }
+      },
+      {
+        "assumption_ids": [],
+        "evidence_ids": [],
+        "formula": "ceil(required_n / (sites × effective_velocity))",
+        "id": "step.enrollment_duration",
+        "inputs": [
+          {
+            "path": "output.required_n",
+            "unit": "patients",
+            "value": 88
+          },
+          {
+            "path": "output.sites",
+            "unit": "sites",
+            "value": 40
+          },
+          {
+            "path": "model.effective_velocity",
+            "unit": "patients/site-month",
+            "value": 0.15680450044731534
+          }
+        ],
+        "label": "Simulated enrolment duration",
+        "method": "closed-form flow model",
+        "result": {
+          "unit": "months",
+          "value": 15
+        }
+      },
+      {
+        "assumption_ids": [
+          "assumption.good_months",
+          "assumption.infeasible_months"
+        ],
+        "evidence_ids": [],
+        "formula": "1 − (months − 18) / (48 − 18), clamped to [0, 1]",
+        "id": "step.score",
+        "inputs": [
+          {
+            "path": "output.simulated_months_to_enroll",
+            "unit": "months",
+            "value": 15
+          }
+        ],
+        "label": "Recruitability score (heuristic)",
+        "method": "linear ramp between the comfort and infeasibility thresholds",
+        "result": {
+          "unit": "score",
+          "value": 1
+        }
+      },
+      {
+        "assumption_ids": [
+          "assumption.good_months",
+          "assumption.infeasible_months"
+        ],
+        "evidence_ids": [
+          "evidence.failed.NCT01458418",
+          "evidence.failed.NCT02314455",
+          "evidence.failed.NCT01479231",
+          "evidence.failed.NCT01404832",
+          "evidence.failed.NCT01585103"
+        ],
+        "formula": "months ≤ 18 → FEASIBLE; 18 < months < 48 → FEASIBLE_WITH_RISK; months ≥ 48 → INFEASIBLE_TRIAL_DESIGN",
+        "id": "step.feasibility",
+        "inputs": [
+          {
+            "path": "output.simulated_months_to_enroll",
+            "unit": "months",
+            "value": 15
+          }
+        ],
+        "label": "Feasibility verdict",
+        "method": "threshold bucketing of the simulated months (the same thresholds that define the score); registry-stated trial failures in the indication are attached as context evidence",
+        "result": {
+          "unit": null,
+          "value": "FEASIBLE"
+        }
+      },
+      {
+        "assumption_ids": ["assumption.waterfall_scale"],
+        "evidence_ids": [],
+        "formula": "round((score − 0.5) × 24)",
+        "id": "step.waterfall_delta",
+        "inputs": [
+          {
+            "path": "output.score",
+            "unit": "score",
+            "value": 1
+          }
+        ],
+        "label": "Waterfall contribution",
+        "method": "linear recentering of the heuristic score",
+        "result": {
+          "unit": "points",
+          "value": 12
+        }
+      }
+    ],
+    "uncertainty": {
+      "draws": null,
+      "intervals": [
+        {
+          "central": 15,
+          "confidence_level": null,
+          "high": 35,
+          "low": 8,
+          "metric_id": "metric.simulated_months_to_enroll",
+          "unit": "months"
+        }
+      ],
+      "limitations": [
+        "The bounds vary ONLY the precedent velocity (fast = its 75th percentile, slow = its 25th). They are velocity scenarios — not percentiles of a predictive months distribution and not a confidence interval.",
+        "Eligibility-multiplier sampling variance, site-count choice, and competition-count error are not propagated into the range.",
+        "The eligibility multiplier is the median of 3 unseeded language-model reads; repeat runs can differ slightly."
+      ],
+      "method": "Scenario range over observed precedent-velocity percentiles: the low bound is months at the 75th-percentile (fast) velocity, the high bound at the 25th (slow). Scenario bounds, not a confidence interval.",
+      "seed": null
+    }
   },
   "phase3_median_n": 88,
   "powering_basis": "phase-3 precedent median (5 trials) floors the effect size d=0.8 estimate of 65",

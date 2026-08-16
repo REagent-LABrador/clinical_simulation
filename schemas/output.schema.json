@@ -2,10 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/REagent-LABrador/clinical_simulation/schemas/output.schema.json",
   "title": "RecruitabilityResult (clinical-simulation verdict)",
-  "description": "What the clinical-simulation station emits for one IndicationThesis. Field naming follows the organization dialect (snake_case, as in the simulation station's schemas); simulate.ts translates from the internal camelCase engine type (RecruitabilityResult in managed/trial-recruitment-forecaster/recruitability.ts), which remains authoritative for semantics. Three rules of the contract are encoded structurally: (1) all 18 top-level keys are present \u2014 never omitted, null when unretrieved; (2) the request is echoed verbatim in `input`, never inferred, never back-filled; (3) EVERY simulated number is NAMED simulated (simulated_months_to_enroll, simulated_months_range, counterfactual.simulated_months_after) \u2014 a consumer that renames them has broken the contract, not this station. Consumers pricing programs: the value-bearing handoff is enrollment DELAY (months beyond plan), never the score \u2014 the score is operational recruitability, not probability of approval. Doc keys beginning with '_' are permitted anywhere.",
+  "description": "What the clinical-simulation station emits for one IndicationThesis. Field naming follows the organization dialect (snake_case, as in the simulation station's schemas); simulate.ts translates from the internal camelCase engine type (RecruitabilityResult in managed/trial-recruitment-forecaster/recruitability.ts), which remains authoritative for semantics. Four rules of the contract are encoded structurally: (1) all 19 top-level keys are present \u2014 never omitted, null when unretrieved; (2) the request is echoed verbatim in `input`, never inferred, never back-filled; (3) EVERY simulated number is NAMED simulated (simulated_months_to_enroll, simulated_months_range, counterfactual.simulated_months_after) \u2014 a consumer that renames them has broken the contract, not this station; (4) every successful or domain-abstaining run carries the shared LABrador `interpretability` block (interpretability.schema.json) \u2014 headline verdict, ordered derivation steps, evidence/assumption links, uncertainty semantics, structured limitations. Consumers pricing programs: the value-bearing handoff is enrollment DELAY (months beyond plan), never the score \u2014 the score is operational recruitability, not probability of approval. Doc keys beginning with '_' are permitted anywhere.",
   "type": "object",
   "required": [
     "input",
+    "interpretability",
     "as_of_date",
     "counterfactual",
     "eligibility",
@@ -50,6 +51,10 @@
         "^_": {}
       },
       "additionalProperties": true
+    },
+    "interpretability": {
+      "description": "The shared LABrador interpretability contract: what was concluded (headline.result is FEASIBLE / FEASIBLE_WITH_RISK / INFEASIBLE_TRIAL_DESIGN, bucketed from the same 18/48-month thresholds as `score`), why, on which evidence and assumptions, how each value was derived, what uncertainty and limitations remain, and what would change the verdict. Present on every successful and domain-abstaining run.",
+      "$ref": "./interpretability.schema.json"
     },
     "as_of_date": {
       "description": "Echo of the request's evidence horizon. Absent when the run used today's registry.",
