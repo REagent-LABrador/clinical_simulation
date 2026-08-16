@@ -1,0 +1,30 @@
+{
+  "id": "dupi-eoe",
+  "asset": {
+    "name": "dupilumab",
+    "modality": "antibody",
+    "sponsor": "Regeneron/Sanofi"
+  },
+  "target": {
+    "symbol": "IL4R",
+    "direction": "block"
+  },
+  "disease": {
+    "name": "eosinophilic esophagitis"
+  },
+  "biomarker_population": {
+    "marker": "esophageal eosinophil count >= 15/hpf on biopsy",
+    "prevalence_in_disease": 0.85,
+    "assay_available": true
+  },
+  "tissue": "esophageal mucosa",
+  "endpoint": {
+    "name": "Proportion achieving peak eosinophil count <= 6/hpf",
+    "type": "binary",
+    "expected_effect_size": 0.8
+  },
+  "mechanism": "IL-4Ra blockade shuts down IL-4/IL-13 signalling, reducing type 2 inflammation and eosinophil recruitment to esophageal epithelium.",
+  "evidence": [],
+  "uncertainty": 0.3,
+  "as_of_date": "2018-01-01"
+}

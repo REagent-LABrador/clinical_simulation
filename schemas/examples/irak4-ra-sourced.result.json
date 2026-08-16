@@ -104,10 +104,7 @@
   "required_n": 340,
   "score": 0,
   "screens_per_enrollee": 5,
-  "simulated_months_range": [
-    93,
-    1172
-  ],
+  "simulated_months_range": [93, 1172],
   "simulated_months_to_enroll": 455,
   "sites": 85,
   "sites_basis": "precedent",

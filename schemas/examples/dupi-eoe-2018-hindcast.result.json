@@ -1,0 +1,97 @@
+{
+  "as_of_date": "2018-01-01",
+  "counterfactual": null,
+  "eligibility": {
+    "cited_trials": ["NCT02227836", "NCT02353078", "NCT00895817"],
+    "drivers": [
+      "exclusion of conditions associated with esophageal eosinophilia (Crohn's, Churg-Strauss, achalasia, hypereosinophilic syndrome) per NCT02227836/NCT02353078",
+      "requirement for persistent symptoms/eosinophilia after PPI trial per NCT02227836",
+      "age range restrictions (e.g., 18-90, 18-80) per NCT02227836/NCT02353078/NCT00895817",
+      "exclusion for pregnancy/lactation per NCT02353078/NCT00895817",
+      "exclusion for coagulopathy or bleeding risk per NCT00895817",
+      "inability to consent or language/literacy barriers per NCT02227836/NCT02353078"
+    ],
+    "multiplier": 0.6,
+    "reasoning": "Even after meeting the eosinophil threshold, many patients would be excluded due to comorbid eosinophilic conditions, PPI-response requirements, age or pregnancy restrictions, and endoscopy-related safety exclusions as seen across the precedent EoE trials. Combining these moderate, overlapping exclusion criteria suggests roughly 60% of biomarker-positive patients would still qualify."
+  },
+  "evidence": {
+    "competing_trials": 20,
+    "precedent_trials": [
+      "NCT02227836",
+      "NCT00961233",
+      "NCT02038894",
+      "NCT02353078",
+      "NCT00895817",
+      "NCT02125851",
+      "NCT01386112",
+      "NCT00638456",
+      "NCT00358449",
+      "NCT00762073"
+    ]
+  },
+  "failed_precedents": [
+    {
+      "nct_id": "NCT01458418",
+      "why_stopped": "Inability to complete enrollment due to difficulty in finding subjects"
+    },
+    {
+      "nct_id": "NCT02314455",
+      "why_stopped": "Early analysis showed negative results. It was decided to halt the study."
+    },
+    {
+      "nct_id": "NCT01479231",
+      "why_stopped": "Souces of funding have been terminated"
+    },
+    {
+      "nct_id": "NCT01404832",
+      "why_stopped": "Inadequate recruitment"
+    },
+    {
+      "nct_id": "NCT01585103",
+      "why_stopped": "Device was recalled by company"
+    }
+  ],
+  "input": {
+    "as_of_date": "2018-01-01",
+    "asset": {
+      "name": "dupilumab",
+      "modality": "antibody",
+      "sponsor": "Regeneron/Sanofi"
+    },
+    "biomarker_population": {
+      "marker": "esophageal eosinophil count >= 15/hpf on biopsy",
+      "prevalence_in_disease": 0.85,
+      "assay_available": true
+    },
+    "disease": {
+      "name": "eosinophilic esophagitis"
+    },
+    "endpoint": {
+      "name": "Proportion achieving peak eosinophil count <= 6/hpf",
+      "type": "binary",
+      "expected_effect_size": 0.8
+    },
+    "evidence": [],
+    "id": "dupi-eoe",
+    "mechanism": "IL-4Ra blockade shuts down IL-4/IL-13 signalling, reducing type 2 inflammation and eosinophil recruitment to esophageal epithelium.",
+    "mechanism_hypothesis": null,
+    "target": {
+      "symbol": "IL4R",
+      "direction": "block"
+    },
+    "tissue": "esophageal mucosa",
+    "uncertainty": 0.3
+  },
+  "phase3_median_n": 88,
+  "powering_basis": "phase-3 precedent median (5 trials) floors the effect size d=0.8 estimate of 65",
+  "precedent_median_n": 30,
+  "required_n": 88,
+  "score": 1,
+  "screens_per_enrollee": 2,
+  "simulated_months_range": [8, 35],
+  "simulated_months_to_enroll": 15,
+  "sites": 40,
+  "sites_basis": "precedent",
+  "waterfall_delta": 12,
+  "why": "88 patients (phase-3 precedent median (5 trials) floors the effect size d=0.8 estimate of 65) at 40 sites (p75 of at-scale precedents); precedent velocity 0.80 pt/site/mo across 39 completed trials, narrowed by 85% biomarker prevalence and 60% eligibility pass rate, with ~20 interventional trials competing for the same patients at the horizon."
+}

@@ -50,72 +50,115 @@ bun run backtest --condition "Eosinophilic Esophagitis" 10
 ```
 
 
-## Input → Processing → Output (the JSON contract)
+## Schemas & examples
 
-**Input — an `IndicationThesis` JSON** (schema: `thesis.ts`; examples: `fixtures/theses.json`).
-The bundled arthritis case `irak4-ra-sourced` is the first fixture with **sourced
-epidemiology**: its `prevalenceInDisease: 0.62` is the seropositive fraction of
-incident RA from a population-based US cohort (doi:10.1002/acr.80009) — the full
-cited record pack (prevalence, incidence, seropositive and MTX-IR fractions,
-with every DOI and definitional trap) lives in `fixtures/epi/rheumatoid-arthritis.json`.
+The station's wire contract lives in [`schemas/`](./schemas) (JSON Schema
+2020-12, following the organization convention): requests validate against
+[`input.schema.json`](./schemas/input.schema.json), responses against
+[`output.schema.json`](./schemas/output.schema.json). Every example below is
+**committed under [`schemas/examples/`](./schemas/examples) and produced by a
+real run** — the schemas are cross-checked against these instances, so they
+describe reality, not intention.
 
-```jsonc
-// org dialect (snake_case) — schemas/input.schema.json; the boundary also
-// accepts the internal camelCase shape (thesis.ts) and translates.
+```bash
+bun run simulate <fixture-id | request.json> [--as-of YYYY-MM-DD] [--out file] [--raw]
+```
+
+The boundary accepts the org dialect (snake_case, below) or the internal
+camelCase shape (`thesis.ts`) and always answers in the org dialect;
+`--raw` returns the engine-native `RecruitabilityResult` instead.
+
+### Example 1 — the minimal valid request
+
+Only seven fields are required. Nothing else is ever inferred: no
+`uniprot_accession` means the field stays null downstream, no `as_of_date`
+means "evidence as of today".
+
+```json
 {
-  "id": "irak4-ra-sourced",
-  "asset":   { "name": "IRAK4 inhibitor (small molecule)", "modality": "small_molecule" },
-  "target":  { "symbol": "IRAK4", "direction": "inhibit", "uniprot_accession": "Q9NWZ3" },
-  "disease": { "name": "rheumatoid arthritis" },
+  "id": "my-thesis-001",
+  "asset": { "name": "anti-IL-13 antibody", "modality": "antibody" },
+  "target": { "symbol": "IL13", "direction": "block" },
+  "disease": { "name": "eosinophilic esophagitis" },
   "biomarker_population": {
-    "marker": "seropositive RA (RF and/or anti-CCP positive)",
-    "prevalence_in_disease": 0.62,      // SOURCED: doi:10.1002/acr.80009
+    "marker": "peak eosinophil count >= 15/hpf",
+    "prevalence_in_disease": 0.85,
     "assay_available": true
   },
-  "endpoint": { "name": "ACR20 response at week 12", "type": "binary", "expected_effect_size": 0.35 },
-  "mechanism": "…", "evidence": [ /* cited rows */ ], "uncertainty": 0.45,
-  "as_of_date": null                    // evidence horizon for hindcasting
+  "endpoint": { "name": "histologic remission", "type": "binary" },
+  "mechanism": "IL-13 blockade reduces esophageal type-2 inflammation."
 }
 ```
 
-**Processing** — `bun run simulate <fixture-id | thesis.json> [--as-of YYYY-MM-DD] [--out file]`
-pulls live ClinicalTrials.gov precedent for the disease, computes the model
-above (velocity → narrowing → eligibility via a Claude read of real I/E prose →
-competition → powering), and runs the counterfactual search.
+### Example 2 — a green light: the 2018 hindcast ([request](./schemas/examples/dupi-eoe-2018-hindcast.request.json) / [result](./schemas/examples/dupi-eoe-2018-hindcast.result.json))
 
-Machine-readable contracts (org convention, JSON Schema 2020-12, cross-checked
-against the committed fixtures and a real run): [`schemas/input.schema.json`](./schemas/input.schema.json)
-and [`schemas/output.schema.json`](./schemas/output.schema.json), with the live
-example instance in `schemas/examples/`.
-
-**Output — a `RecruitabilityResult` JSON** on stdout (type: `recruitability.ts`).
-Real output from the bundled arthritis request (live run, 2026-08-16 — committed at `schemas/examples/`):
+Dupilumab in eosinophilic esophagitis with `"as_of_date": "2018-01-01"` —
+the run may only use registry evidence that existed before 2018. The drug was
+approved for this indication in 2022. Real output (abridged):
 
 ```jsonc
-// org dialect — schemas/output.schema.json: all 18 keys always present
-// (null when unretrieved), the request echoed verbatim in `input`.
 {
-  "input": { "id": "irak4-ra-sourced", "as_of_date": null, "…": "verbatim echo" },
-  "simulated_months_to_enroll": 455,       // named simulated on purpose
-  "simulated_months_range": [93, 1173],
-  "score": 0,                               // 0..1 recruitability — NOT probability of approval
-  "required_n": 340,  "sites": 85,  "sites_basis": "precedent",
-  "powering_basis": "effect size d=0.35",
-  "screens_per_enrollee": 4,
-  "eligibility": { "multiplier": 0.4, "cited_trials": ["NCT01061736", "…"], "drivers": ["…"] },
-  "evidence": { "competing_trials": 189, "precedent_trials": ["NCT01061736", "…"] },
-  "failed_precedents": [ { "nct_id": "NCT02390700", "why_stopped": "Business decision based on lack of enrollment…" } ],
-  "counterfactual": { "achieves": "none", "change": "No biomarker relaxation works…" },
-  "phase3_median_n": null, "precedent_median_n": 120, "waterfall_delta": -12,
-  "as_of_date": null, "why": "…every factor with its stated basis…"
+  "input": { "id": "dupi-eoe", "as_of_date": "2018-01-01", "…": "verbatim echo" },
+  "simulated_months_to_enroll": 15,        // vs the real phase 3: ~30 enrolling months at 2.4x the N
+  "score": 1,                              // enrols comfortably — a green light, four years early
+  "required_n": 88,                        // phase-3 precedent median floors the d=0.8 formula's 65
+  "sites": 40, "sites_basis": "precedent",
+  "evidence": { "competing_trials": 20, "precedent_trials": ["NCT…", "…"] },
+  "failed_precedents": [ { "nct_id": "NCT01458418", "why_stopped": "Inability to complete enrollment…" } ],
+  "counterfactual": null                   // nothing to fix — present only when the design needs rescue
 }
 ```
 
-That verdict is the model being honest, not broken: rheumatoid arthritis is an
-extremely crowded indication (189 concurrently recruiting trials here), where
-the linear competition penalty is a known, self-flagged model limit (see
-NEXT.md) — and the registry's own record agrees with the failure mode (a real
-RA trial above stopped for "lack of enrollment").
+### Example 3 — a kill: sourced-epidemiology arthritis ([request](./schemas/examples/irak4-ra-sourced.request.json) / [result](./schemas/examples/irak4-ra-sourced.result.json))
+
+An IRAK4 inhibitor in seropositive RA. `prevalence_in_disease: 0.62` is
+SOURCED (doi:10.1002/acr.80009), not assumed — the cited record pack is in
+[`fixtures/epi/`](./managed/trial-recruitment-forecaster/fixtures/epi). Real
+output (abridged):
+
+```jsonc
+{
+  "input": { "id": "irak4-ra-sourced", "as_of_date": null, "…": "verbatim echo" },
+  "simulated_months_to_enroll": 455,       // a design-failure signal, not a schedule
+  "score": 0,
+  "evidence": { "competing_trials": 189 }, // RA: the most crowded market in immunology
+  "screens_per_enrollee": 4,
+  "failed_precedents": [ { "nct_id": "NCT02390700", "why_stopped": "Business decision based on lack of enrollment…" } ],
+  "counterfactual": {                      // the close-the-loop feedback to the hypothesis stage
+    "achieves": "none",
+    "change": "No biomarker relaxation works: even all-comers (100%) predicts 247 months at 85 sites…",
+    "simulated_months_after": 247
+  }
+}
+```
+
+The registry itself agrees with the verdict — a real RA trial in the output
+stopped for *"lack of enrollment"*.
+
+### Reading the output (all 18 keys, always present, null when unretrieved)
+
+| Key | What it is |
+|---|---|
+| `input` | Verbatim echo of the request — never inferred, never back-filled |
+| `simulated_months_to_enroll`, `simulated_months_range` | The headline and its interquartile band. **Named simulated on purpose** — renaming them breaks the contract |
+| `score` | 0–1 recruitability (linear between 18 and 48 modeled months). **Not probability of approval** — mapping it there is a category error |
+| `required_n`, `powering_basis` | Patients to enrol, and exactly how that number was derived |
+| `precedent_median_n`, `phase3_median_n` | Reality checks from comparable completed trials (null when none exist) |
+| `sites`, `sites_basis` | Site count and its provenance (`input` / `precedent` / `default`) |
+| `screens_per_enrollee` | Where the low-prevalence cost lands — never hidden inside the months |
+| `eligibility` | A model's read of real precedent I/E prose: multiplier, ranked screen-fail drivers, and the NCT ids it rests on (checkable) |
+| `evidence` | Competing recruiting trials + the precedent NCT ids behind every anchor |
+| `failed_precedents` | Terminated trials in the indication with registry-stated reasons |
+| `counterfactual` | The smallest biomarker relaxation that rescues the design (`good`/`feasible`), or `none` + the binding constraint. Null when nothing needs rescuing |
+| `waterfall_delta`, `why`, `as_of_date` | The thesis-scoreboard contribution, the one-paragraph derivation, and the echoed horizon |
+
+### What rejection looks like
+
+The schema is strict (`additionalProperties: false`). A request with
+`"prevalence_in_disease": 62` (forgetting it's a fraction) fails validation
+with `62 is greater than the maximum of 1` before any registry call is made;
+a camelCase key inside an otherwise snake_case request fails as an
+unexpected property rather than being silently ignored.
 
 ## Validation
 
