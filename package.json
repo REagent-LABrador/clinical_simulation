@@ -1,0 +1,26 @@
+{
+  "name": "clinical-simulation",
+  "version": "1.0.0",
+  "description": "Trial-recruitment forecaster: given an indication thesis, could this trial actually be enrolled, and how long would it take — every number traceable to a real NCT id.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "demo": "bun managed/trial-recruitment-forecaster/demo.ts",
+    "backtest": "bun managed/trial-recruitment-forecaster/backtest.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "ultracite check",
+    "fix": "ultracite fix"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.112.4",
+    "@dotenvx/dotenvx": "^2.17.4",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.3",
+    "@types/node": "^26.1.1",
+    "typescript": "^7.0.2",
+    "ultracite": "7.9.4"
+  }
+}
