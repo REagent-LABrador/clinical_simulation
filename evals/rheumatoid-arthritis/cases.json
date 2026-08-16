@@ -1,0 +1,282 @@
+{
+  "baselines": {
+    "NCT00413699": {
+      "predicted_months": 41,
+      "ratio": 0.488
+    },
+    "NCT01885078": {
+      "predicted_months": 98,
+      "ratio": 3.267
+    },
+    "NCT00720798": {
+      "predicted_months": 102,
+      "ratio": 3.4
+    },
+    "NCT00750880": {
+      "predicted_months": 55,
+      "ratio": 1.667
+    },
+    "NCT01061736": {
+      "predicted_months": 121,
+      "ratio": 3.903
+    },
+    "NCT01710358": {
+      "predicted_months": 71,
+      "ratio": 2.731
+    },
+    "NCT01194414": {
+      "predicted_months": 101,
+      "ratio": 20.2
+    },
+    "NCT02886728": {
+      "predicted_months": 62,
+      "ratio": 3.1
+    },
+    "NCT01007435": {
+      "predicted_months": 92,
+      "ratio": 3.68
+    },
+    "NCT01202760": {
+      "predicted_months": 94,
+      "ratio": 5.529
+    },
+    "NCT01721057": {
+      "predicted_months": 60,
+      "ratio": 3.333
+    },
+    "NCT03086343": {
+      "predicted_months": 63,
+      "ratio": 2.864
+    }
+  },
+  "excluded": {
+    "NCT02187055": "no usable precedent velocities predate its start date (registry condition indexing) — the harness cannot produce a prediction, so it cannot be a prediction case"
+  },
+  "built_at": "2026-08-16",
+  "condition": "rheumatoid arthritis",
+  "failure_cases": [
+    {
+      "nct_id": "NCT02390700",
+      "title": "Observational Study of Golimumab Intravenous Infusion",
+      "why_in_set": "RA trial the registry says died of the exact failure mode this module predicts.",
+      "why_stopped": "Business decision based on lack of enrollment"
+    },
+    {
+      "nct_id": "NCT00282412",
+      "title": "Rheumatoid Arthritis:Tolerance Induction by Mixed Chimerism",
+      "why_in_set": "RA trial the registry says died of the exact failure mode this module predicts.",
+      "why_stopped": "No participant enrolled for three years. No plan to continue study."
+    },
+    {
+      "nct_id": "NCT02053727",
+      "title": "Abatacept vs Placebo in RA Patients With Hepatitis B on Entecavir Background",
+      "why_in_set": "RA trial the registry says died of the exact failure mode this module predicts.",
+      "why_stopped": "The study team did not enroll any patients due to difficulty with recruitment."
+    },
+    {
+      "nct_id": "NCT04606810",
+      "title": "Measuring the Impact of an Innovative Educational Intervention in Inflammatory Arthritis",
+      "why_in_set": "RA trial the registry says died of the exact failure mode this module predicts.",
+      "why_stopped": "Difficulties at recruiting enough participants for this study"
+    },
+    {
+      "nct_id": "NCT00476996",
+      "title": "A Study of Ocrelizumab Compared to Placebo in Patients With Active Rheumatoid Arthritis Who Don't Have a Response to Anti-TNF-α Therapy (SCRIPT)",
+      "why_in_set": "RA trial the registry says died of the exact failure mode this module predicts.",
+      "why_stopped": "Recruitment was fully completed for this study; however, the study was terminated during conduct after the primary endpoint analysis was completed."
+    },
+    {
+      "nct_id": "NCT01204138",
+      "title": "Concomitant Use of Apremilast for the Treatment of Active RA Despite TNF-Inhibition and Methotrexate- CATARA",
+      "why_in_set": "RA trial the registry says died of the exact failure mode this module predicts.",
+      "why_stopped": "decision of sponsor to withdraw before initiation; 0 patients enrolled"
+    }
+  ],
+  "prediction_cases": [
+    {
+      "actual": {
+        "enrolling_months_estimate": 84,
+        "enrollment": 4488,
+        "primary_completion_date": "2016-11-30",
+        "site_count": 469,
+        "start_date": "2007-02-05",
+        "window_months": 117
+      },
+      "known_miss": null,
+      "nct_id": "NCT00413699",
+      "phases": ["PHASE3"],
+      "title": "Long-Term Effectiveness And Safety Of CP-690,550 For The Treatment Of Rheumatoid Arthritis",
+      "why_in_set": "Completed interventional RA trial, >=100 patients, >=5 sites — ground truth for the enrolling-months prediction."
+    },
+    {
+      "actual": {
+        "enrolling_months_estimate": 30,
+        "enrollment": 2877,
+        "primary_completion_date": "2020-11-12",
+        "site_count": 408,
+        "start_date": "2013-06-27",
+        "window_months": 89
+      },
+      "known_miss": null,
+      "nct_id": "NCT01885078",
+      "phases": ["PHASE3"],
+      "title": "An Extension Study in Participants With Moderate to Severe Rheumatoid Arthritis",
+      "why_in_set": "Completed interventional RA trial, >=100 patients, >=5 sites — ground truth for the enrolling-months prediction."
+    },
+    {
+      "actual": {
+        "enrolling_months_estimate": 30,
+        "enrollment": 2067,
+        "primary_completion_date": "2013-04",
+        "site_count": 295,
+        "start_date": "2005-09",
+        "window_months": 91
+      },
+      "known_miss": null,
+      "nct_id": "NCT00720798",
+      "phases": ["PHASE3"],
+      "title": "An Extension Study of Tocilizumab (Myeloma Receptor Antibody [MRA]) in Patients Completing Treatment in Tocilizumab Core Studies",
+      "why_in_set": "Completed interventional RA trial, >=100 patients, >=5 sites — ground truth for the enrolling-months prediction."
+    },
+    {
+      "actual": {
+        "enrolling_months_estimate": 33,
+        "enrollment": 1681,
+        "primary_completion_date": "2011-07",
+        "site_count": 282,
+        "start_date": "2008-09",
+        "window_months": 34
+      },
+      "known_miss": null,
+      "nct_id": "NCT00750880",
+      "phases": ["PHASE3"],
+      "title": "An Exploratory Study of Tocilizumab in Patients With Active Rheumatoid Arthritis (RA) and an Inadequate Response to Current Non-Biologic DMARDs and/or Anti-TNF Therapy.",
+      "why_in_set": "Completed interventional RA trial, >=100 patients, >=5 sites — ground truth for the enrolling-months prediction."
+    },
+    {
+      "actual": {
+        "enrolling_months_estimate": 31,
+        "enrollment": 1675,
+        "primary_completion_date": "2013-10",
+        "site_count": 262,
+        "start_date": "2010-03",
+        "window_months": 43
+      },
+      "known_miss": null,
+      "nct_id": "NCT01061736",
+      "phases": ["PHASE2", "PHASE3"],
+      "title": "Evaluation of Sarilumab (SAR153191/REGN88) on Top of Methotrexate in Rheumatoid Arthritis Patients",
+      "why_in_set": "Completed interventional RA trial, >=100 patients, >=5 sites — ground truth for the enrolling-months prediction."
+    },
+    {
+      "actual": {
+        "enrolling_months_estimate": 26,
+        "enrollment": 1307,
+        "primary_completion_date": "2015-03",
+        "site_count": 213,
+        "start_date": "2012-10",
+        "window_months": 29
+      },
+      "known_miss": null,
+      "nct_id": "NCT01710358",
+      "phases": ["PHASE3"],
+      "title": "A Study in Moderate to Severe Rheumatoid Arthritis",
+      "why_in_set": "Completed interventional RA trial, >=100 patients, >=5 sites — ground truth for the enrolling-months prediction."
+    },
+    {
+      "actual": {
+        "enrolling_months_estimate": 5,
+        "enrollment": 1262,
+        "primary_completion_date": "2012-01",
+        "site_count": 216,
+        "start_date": "2010-09",
+        "window_months": 16
+      },
+      "known_miss": "SC-vs-IV administration switch study: enrolled 1262 patients in ~5 months by drawing on patients already established on therapy — structurally faster than de-novo enrollment, which is what the model simulates",
+      "nct_id": "NCT01194414",
+      "phases": ["PHASE3"],
+      "title": "A Study to Compare Subcutaneous Versus Intravenous Administration of RoActemra/Actemra (Tocilizumab) in Participants With Moderate to Severe Active Rheumatoid Arthritis",
+      "why_in_set": "SC-vs-IV administration switch study: enrolled 1262 patients in ~5 months by drawing on patients already established on therapy — structurally faster than de-novo enrollment, which is what the model simulates"
+    },
+    {
+      "actual": {
+        "enrolling_months_estimate": 20,
+        "enrollment": 1252,
+        "primary_completion_date": "2018-10-05",
+        "site_count": 186,
+        "start_date": "2016-08-08",
+        "window_months": 26
+      },
+      "known_miss": null,
+      "nct_id": "NCT02886728",
+      "phases": ["PHASE3"],
+      "title": "Filgotinib Alone and in Combination With Methotrexate (MTX) in Adults With Moderately to Severely Active Rheumatoid Arthritis Who Are Naive to MTX Therapy",
+      "why_in_set": "Completed interventional RA trial, >=100 patients, >=5 sites — ground truth for the enrolling-months prediction."
+    },
+    {
+      "actual": {
+        "enrolling_months_estimate": 25,
+        "enrollment": 1162,
+        "primary_completion_date": "2012-05-31",
+        "site_count": 236,
+        "start_date": "2009-10-31",
+        "window_months": 31
+      },
+      "known_miss": null,
+      "nct_id": "NCT01007435",
+      "phases": ["PHASE3"],
+      "title": "A Study of Tocilizumab as Monotherapy and in Combination With Methotrexate Versus Methotrexate in Patients With Early Moderate to Severe Rheumatoid Arthritis",
+      "why_in_set": "Completed interventional RA trial, >=100 patients, >=5 sites — ground truth for the enrolling-months prediction."
+    },
+    {
+      "actual": {
+        "enrolling_months_estimate": 17,
+        "enrollment": 1004,
+        "primary_completion_date": "2012-12",
+        "site_count": 213,
+        "start_date": "2011-01",
+        "window_months": 23
+      },
+      "known_miss": "documented model limits dominate at this scale: RA crowding penalty + per-site velocity scale-transfer (see NEXT.md); kept to measure those limits, not to pass",
+      "nct_id": "NCT01202760",
+      "phases": ["PHASE3"],
+      "title": "A Rheumatoid Arthritis Study in Participants",
+      "why_in_set": "documented model limits dominate at this scale: RA crowding penalty + per-site velocity scale-transfer (see NEXT.md); kept to measure those limits, not to pass"
+    },
+    {
+      "actual": {
+        "enrolling_months_estimate": 18,
+        "enrollment": 684,
+        "primary_completion_date": "2014-09",
+        "site_count": 147,
+        "start_date": "2012-12",
+        "window_months": 21
+      },
+      "known_miss": null,
+      "nct_id": "NCT01721057",
+      "phases": ["PHASE3"],
+      "title": "A Study in Moderate to Severe Rheumatoid Arthritis Participants",
+      "why_in_set": "Completed interventional RA trial, >=100 patients, >=5 sites — ground truth for the enrolling-months prediction."
+    },
+    {
+      "actual": {
+        "enrolling_months_estimate": 22,
+        "enrollment": 657,
+        "primary_completion_date": "2019-06-13",
+        "site_count": 161,
+        "start_date": "2017-05-09",
+        "window_months": 25
+      },
+      "known_miss": null,
+      "nct_id": "NCT03086343",
+      "phases": ["PHASE3"],
+      "title": "A Phase 3 Study to Compare Upadacitinib to Abatacept in Subjects With Rheumatoid Arthritis on Stable Dose of Conventional Synthetic Disease- Modifying Antirheumatic Drugs (csDMARDs) Who Have an Inadequate Response or Intolerance to Biologic DMARDs",
+      "why_in_set": "Completed interventional RA trial, >=100 patients, >=5 sites — ground truth for the enrolling-months prediction."
+    }
+  ],
+  "registry_totals": {
+    "completed": 2268,
+    "stopped": 373
+  },
+  "selection": "COMPLETED+INTERVENTIONAL, enrollment>=100, sites>=5, usable dates, largest-first (prediction); TERMINATED/WITHDRAWN with enrollment-related why_stopped (failure)."
+}

@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "check": "ultracite check",
     "fix": "ultracite fix",
-    "simulate": "bun managed/trial-recruitment-forecaster/simulate.ts"
+    "simulate": "bun managed/trial-recruitment-forecaster/simulate.ts",
+    "eval:ra": "bun evals/rheumatoid-arthritis/run.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.112.4",

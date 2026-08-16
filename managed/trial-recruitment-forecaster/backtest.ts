@@ -286,7 +286,9 @@ async function buildPanel(
   ].slice(0, DEFAULT_PANEL_SIZE + 1);
 }
 
-const panel = await buildPanel(process.argv.slice(2));
+const panel = await buildPanel(
+  process.argv.slice(2).filter((a) => a !== "--json")
+);
 // allSettled: one CT.gov failure on one trial's searches must not discard
 // the whole panel's completed rows.
 const results = (
@@ -303,6 +305,12 @@ const results = (
 );
 const rows = results.filter(isRow);
 const skips = results.filter((r): r is Skip => !isRow(r));
+
+// --json: machine-readable rows for eval harnesses (evals/). Text otherwise.
+if (process.argv.includes("--json")) {
+  process.stdout.write(`${JSON.stringify({ rows, skips }, null, 2)}\n`);
+  process.exit(skips.length > 0 && rows.length === 0 ? 2 : 0);
+}
 
 const lines: string[] = [
   "",
