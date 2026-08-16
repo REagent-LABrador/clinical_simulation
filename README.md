@@ -61,6 +61,10 @@ The station's wire contract lives in [`schemas/`](./schemas) (JSON Schema
 real run** — the schemas are cross-checked against these instances, so they
 describe reality, not intention.
 
+The public snake_case thesis and interpretability schemas are exact vendored
+copies from `platform-contracts`; [`contract-lock.json`](./contract-lock.json)
+records the source commit and SHA-256 used by tests and runtime validation.
+
 ```bash
 bun run simulate <fixture-id | request.json> [--as-of YYYY-MM-DD] [--out file] [--raw]
 ```

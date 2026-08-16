@@ -6,6 +6,7 @@
  */
 
 import { describe, expect, test } from "bun:test";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
@@ -19,13 +20,16 @@ const readJson = (path: string): Record<string, unknown> =>
   JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>;
 
 const outputSchema = readJson(join(schemasDir, "output.schema.json"));
+const inputSchema = readJson(join(schemasDir, "input.schema.json"));
 const interpretabilitySchema = readJson(
   join(schemasDir, "interpretability.schema.json")
 );
+const contractLock = readJson(join(schemasDir, "..", "contract-lock.json"));
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 ajv.addSchema(interpretabilitySchema);
 const validateOutput = ajv.compile(outputSchema);
+const validateInput = ajv.compile(inputSchema);
 const validateInterpretability = ajv.compile(interpretabilitySchema);
 
 const exampleNames = [
@@ -77,4 +81,37 @@ describe("output schema requires interpretability", () => {
       ]).toContain(block.headline.result);
     });
   }
+});
+
+describe("shared platform contract pin", () => {
+  test("vendored schemas match their recorded SHA-256", () => {
+    const entries = contractLock.schemas as Record<string, { sha256: string }>;
+    for (const [localPath, pinned] of Object.entries(entries)) {
+      const bytes = readFileSync(join(schemasDir, "..", localPath));
+      expect(createHash("sha256").update(bytes).digest("hex")).toBe(
+        pinned.sha256
+      );
+    }
+  });
+
+  for (const name of [
+    "dupi-eoe-2018-hindcast.request.json",
+    "irak4-ra-sourced.request.json",
+  ]) {
+    test(`${name} validates against canonical snake_case thesis`, () => {
+      const request = readJson(join(schemasDir, "examples", name));
+      expect(validateInput(request), formatErrors(validateInput.errors)).toBe(
+        true
+      );
+    });
+  }
+
+  test("missing biomarker population is rejected", () => {
+    const request = readJson(
+      join(schemasDir, "examples", "irak4-ra-sourced.request.json")
+    );
+    // biome-ignore lint/performance/noDelete: contract absence is under test.
+    delete request.biomarker_population;
+    expect(validateInput(request)).toBe(false);
+  });
 });

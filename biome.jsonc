@@ -1,6 +1,13 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "extends": ["ultracite/biome/core"],
+  "files": {
+    // Vendored contract bytes are hash-pinned to platform-contracts.
+    "includes": [
+      "!schemas/input.schema.json",
+      "!schemas/interpretability.schema.json"
+    ]
+  },
   "linter": {
     "rules": {
       "suspicious": {

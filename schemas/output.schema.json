@@ -54,7 +54,7 @@
     },
     "interpretability": {
       "description": "The shared LABrador interpretability contract: what was concluded (headline.result is FEASIBLE / FEASIBLE_WITH_RISK / INFEASIBLE_TRIAL_DESIGN, bucketed from the same 18/48-month thresholds as `score`), why, on which evidence and assumptions, how each value was derived, what uncertainty and limitations remain, and what would change the verdict. Present on every successful and domain-abstaining run.",
-      "$ref": "./interpretability.schema.json"
+      "$ref": "https://schemas.reagent-labrador.org/interpretability/1.0.0/interpretability.schema.json"
     },
     "as_of_date": {
       "description": "Echo of the request's evidence horizon. Absent when the run used today's registry.",
