@@ -2,66 +2,206 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/REagent-LABrador/clinical_simulation/schemas/output.schema.json",
   "title": "RecruitabilityResult (clinical-simulation verdict)",
-  "description": "What the clinical-simulation station emits for one IndicationThesis. Authoritative shape is the RecruitabilityResult type in managed/trial-recruitment-forecaster/recruitability.ts; this schema mirrors it for cross-repo consumers and is checked against the committed example (schemas/examples/). Two rules of the contract are encoded here: (1) EVERY simulated number is NAMED simulated (simulatedMonthsToEnroll, simulatedMonthsRange, counterfactual.simulatedMonthsAfter) — a consumer that renames them has broken the contract, not this station; (2) every material factor carries its stated basis (poweringBasis, sitesBasis, why, eligibility.citedTrials) so a skeptical reader can check the derivation against the registry. Consumers pricing programs: the value-bearing handoff is enrollment DELAY (months beyond plan), never the score — the score is operational recruitability, not probability of approval.",
+  "description": "What the clinical-simulation station emits for one IndicationThesis. Field naming follows the organization dialect (snake_case, as in the simulation station's schemas); simulate.ts translates from the internal camelCase engine type (RecruitabilityResult in managed/trial-recruitment-forecaster/recruitability.ts), which remains authoritative for semantics. Three rules of the contract are encoded structurally: (1) all 18 top-level keys are present \u2014 never omitted, null when unretrieved; (2) the request is echoed verbatim in `input`, never inferred, never back-filled; (3) EVERY simulated number is NAMED simulated (simulated_months_to_enroll, simulated_months_range, counterfactual.simulated_months_after) \u2014 a consumer that renames them has broken the contract, not this station. Consumers pricing programs: the value-bearing handoff is enrollment DELAY (months beyond plan), never the score \u2014 the score is operational recruitability, not probability of approval. Doc keys beginning with '_' are permitted anywhere.",
   "type": "object",
-  "required": ["eligibility", "evidence", "failedPrecedents", "poweringBasis", "requiredN", "sites", "sitesBasis", "score", "screensPerEnrollee", "simulatedMonthsToEnroll", "simulatedMonthsRange", "waterfallDelta", "why"],
-  "patternProperties": { "^_": {} },
+  "required": [
+    "input",
+    "as_of_date",
+    "counterfactual",
+    "eligibility",
+    "evidence",
+    "failed_precedents",
+    "phase3_median_n",
+    "powering_basis",
+    "precedent_median_n",
+    "required_n",
+    "sites",
+    "sites_basis",
+    "score",
+    "screens_per_enrollee",
+    "simulated_months_to_enroll",
+    "simulated_months_range",
+    "waterfall_delta",
+    "why"
+  ],
+  "patternProperties": {
+    "^_": {}
+  },
   "additionalProperties": false,
   "properties": {
-    "asOf": { "description": "Echo of the request's evidence horizon. Absent when the run used today's registry.", "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
-    "simulatedMonthsToEnroll": { "description": "The headline: modeled months to enrol requiredN patients at `sites` sites. SIMULATED — a model output, never an observed enrolment.", "type": "number", "minimum": 0 },
-    "simulatedMonthsRange": { "description": "[fast, slow] months at the 75th/25th percentile of observed precedent velocity (interquartile on purpose — min/max would let a single pilot or mega-trial set the bounds).", "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }], "minItems": 2, "maxItems": 2 },
-    "score": { "description": "0 = unenrollable, 1 = enrols comfortably. Linear ramp between 18 and 48 modeled months. Operational recruitability ONLY — mapping this to probability-of-approval is a category error the emitting station cannot detect for you.", "type": "number", "minimum": 0, "maximum": 1 },
-    "requiredN": { "description": "Patients to enrol. Basis stated in poweringBasis (textbook two-arm formula, floored by the indication's phase-3 precedent median when >=3 exist).", "type": "integer", "minimum": 1 },
-    "poweringBasis": { "type": "string" },
-    "precedentMedianN": { "description": "Median enrolment of comparable completed trials — the reality check printed beside requiredN. Absent when no precedent carries counts.", "type": "number" },
-    "phase3MedianN": { "description": "Median N of phase-3 precedents — the registrational-reality anchor. Absent when none exist.", "type": "number" },
-    "sites": { "type": "integer", "minimum": 1 },
-    "sitesBasis": { "description": "input = caller-supplied; precedent = p75 of at-scale precedent site counts, clamped [40, 250]; default = fallback 40 when precedent is too thin.", "enum": ["input", "precedent", "default"] },
-    "screensPerEnrollee": { "description": "Disease patients screened per enrolled patient, 1/(prevalence x eligibility). The screening-floor model keeps months finite at low prevalence; this is where that cost actually lands — never hidden.", "type": "number", "minimum": 1 },
-    "eligibility": {
-      "description": "A language model's calibrated read (median of 3) of REAL precedent inclusion/exclusion prose. citedTrials are the NCT ids the reasoning rests on — checkable on clinicaltrials.gov. This is the one factor that is a judgment, not arithmetic; treat multiplier as ASSUMED-grade.",
+    "input": {
+      "description": "Verbatim echo of the request. Never inferred, never back-filled \u2014 an unsupplied optional arrives here as null.",
       "type": "object",
-      "required": ["citedTrials", "multiplier", "drivers", "reasoning"],
+      "required": [
+        "id",
+        "asset",
+        "target",
+        "disease",
+        "biomarker_population",
+        "endpoint",
+        "mechanism",
+        "mechanism_hypothesis",
+        "tissue",
+        "evidence",
+        "uncertainty",
+        "as_of_date"
+      ],
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": true
+    },
+    "as_of_date": {
+      "description": "Echo of the request's evidence horizon. Absent when the run used today's registry.",
+      "type": ["null", "string"],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "simulated_months_to_enroll": {
+      "description": "The headline: modeled months to enrol requiredN patients at `sites` sites. SIMULATED \u2014 a model output, never an observed enrolment.",
+      "type": "number",
+      "minimum": 0
+    },
+    "simulated_months_range": {
+      "description": "[fast, slow] months at the 75th/25th percentile of observed precedent velocity (interquartile on purpose \u2014 min/max would let a single pilot or mega-trial set the bounds).",
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "score": {
+      "description": "0 = unenrollable, 1 = enrols comfortably. Linear ramp between 18 and 48 modeled months. Operational recruitability ONLY \u2014 mapping this to probability-of-approval is a category error the emitting station cannot detect for you.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "required_n": {
+      "description": "Patients to enrol. Basis stated in poweringBasis (textbook two-arm formula, floored by the indication's phase-3 precedent median when >=3 exist).",
+      "type": "integer",
+      "minimum": 1
+    },
+    "powering_basis": {
+      "type": "string"
+    },
+    "precedent_median_n": {
+      "description": "Median enrolment of comparable completed trials \u2014 the reality check printed beside requiredN. Absent when no precedent carries counts.",
+      "type": ["null", "number"]
+    },
+    "phase3_median_n": {
+      "description": "Median N of phase-3 precedents \u2014 the registrational-reality anchor. Absent when none exist.",
+      "type": ["null", "number"]
+    },
+    "sites": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sites_basis": {
+      "description": "input = caller-supplied; precedent = p75 of at-scale precedent site counts, clamped [40, 250]; default = fallback 40 when precedent is too thin.",
+      "enum": ["input", "precedent", "default"]
+    },
+    "screens_per_enrollee": {
+      "description": "Disease patients screened per enrolled patient, 1/(prevalence x eligibility). The screening-floor model keeps months finite at low prevalence; this is where that cost actually lands \u2014 never hidden.",
+      "type": "number",
+      "minimum": 1
+    },
+    "eligibility": {
+      "description": "A language model's calibrated read (median of 3) of REAL precedent inclusion/exclusion prose. citedTrials are the NCT ids the reasoning rests on \u2014 checkable on clinicaltrials.gov. This is the one factor that is a judgment, not arithmetic; treat multiplier as ASSUMED-grade.",
+      "type": "object",
+      "required": ["cited_trials", "multiplier", "drivers", "reasoning"],
       "additionalProperties": false,
       "properties": {
-        "citedTrials": { "type": "array", "items": { "type": "string" } },
-        "multiplier": { "description": "Fraction of marker-positive patients who would still pass I/E.", "type": "number", "minimum": 0, "maximum": 1 },
-        "drivers": { "description": "Named, ranked screen-fail reasons — every one must come from the cited criteria text, not general knowledge.", "type": "array", "items": { "type": "string" } },
-        "reasoning": { "type": "string" }
+        "cited_trials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "multiplier": {
+          "description": "Fraction of marker-positive patients who would still pass I/E.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "drivers": {
+          "description": "Named, ranked screen-fail reasons \u2014 every one must come from the cited criteria text, not general knowledge.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reasoning": {
+          "type": "string"
+        }
       }
     },
     "evidence": {
       "type": "object",
-      "required": ["competingTrials", "precedentTrials"],
+      "required": ["competing_trials", "precedent_trials"],
       "additionalProperties": false,
       "properties": {
-        "competingTrials": { "description": "Interventional trials actively recruiting the same population (page-scaled when the registry holds more than one page; era-correct under asOf). KNOWN LIMIT: the linear competition penalty is uncalibrated for extremely crowded indications (~190 concurrent trials) — the run self-flags when it dominates, and the month count is then a design-failure signal, not a schedule.", "type": "integer", "minimum": 0 },
-        "precedentTrials": { "description": "NCT ids of the completed interventional precedents behind the velocity/N/site anchors.", "type": "array", "items": { "type": "string" } }
+        "competing_trials": {
+          "description": "Interventional trials actively recruiting the same population (page-scaled when the registry holds more than one page; era-correct under asOf). KNOWN LIMIT: the linear competition penalty is uncalibrated for extremely crowded indications (~190 concurrent trials) \u2014 the run self-flags when it dominates, and the month count is then a design-failure signal, not a schedule.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "precedent_trials": {
+          "description": "NCT ids of the completed interventional precedents behind the velocity/N/site anchors.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
-    "failedPrecedents": {
-      "description": "Terminated/withdrawn trials in the indication with their registry-stated reasons — horizon-filtered under asOf. When these say 'lack of recruitment', the registry itself is agreeing with this station's failure mode.",
+    "failed_precedents": {
+      "description": "Terminated/withdrawn trials in the indication with their registry-stated reasons \u2014 horizon-filtered under asOf. When these say 'lack of recruitment', the registry itself is agreeing with this station's failure mode.",
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["nctId", "whyStopped"],
+        "required": ["nct_id", "why_stopped"],
         "additionalProperties": false,
-        "properties": { "nctId": { "type": "string" }, "whyStopped": { "type": "string" } }
+        "properties": {
+          "nct_id": {
+            "type": "string"
+          },
+          "why_stopped": {
+            "type": "string"
+          }
+        }
       }
     },
     "counterfactual": {
       "description": "The close-the-loop feedback to the hypothesis station: the smallest biomarker relaxation that rescues the design, or a concrete statement that none does. Absent when the design is already comfortable (<=18 modeled months).",
-      "type": "object",
-      "required": ["achieves", "change", "simulatedMonthsAfter"],
+      "type": ["null", "object"],
+      "required": ["achieves", "change", "simulated_months_after"],
       "additionalProperties": false,
       "properties": {
-        "achieves": { "description": "good = reaches <=18 months; feasible = reaches <48; none = no relaxation reaches either — `change` then names the binding constraint (N, competition, sites).", "enum": ["good", "feasible", "none"] },
-        "change": { "type": "string" },
-        "simulatedMonthsAfter": { "type": "number", "minimum": 0 }
+        "achieves": {
+          "description": "good = reaches <=18 months; feasible = reaches <48; none = no relaxation reaches either \u2014 `change` then names the binding constraint (N, competition, sites).",
+          "enum": ["good", "feasible", "none"]
+        },
+        "change": {
+          "type": "string"
+        },
+        "simulated_months_after": {
+          "type": "number",
+          "minimum": 0
+        }
       }
     },
-    "waterfallDelta": { "description": "Signed contribution to the thesis's evidence waterfall, in points: (score - 0.5) x 24, rounded.", "type": "integer" },
-    "why": { "description": "One paragraph stating every factor with its basis — the sentence a reviewer reads before trusting any number above.", "type": "string" }
+    "waterfall_delta": {
+      "description": "Signed contribution to the thesis's evidence waterfall, in points: (score - 0.5) x 24, rounded.",
+      "type": "integer"
+    },
+    "why": {
+      "description": "One paragraph stating every factor with its basis \u2014 the sentence a reviewer reads before trusting any number above.",
+      "type": "string"
+    }
   }
 }

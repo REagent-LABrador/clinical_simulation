@@ -60,18 +60,21 @@ cited record pack (prevalence, incidence, seropositive and MTX-IR fractions,
 with every DOI and definitional trap) lives in `fixtures/epi/rheumatoid-arthritis.json`.
 
 ```jsonc
+// org dialect (snake_case) — schemas/input.schema.json; the boundary also
+// accepts the internal camelCase shape (thesis.ts) and translates.
 {
   "id": "irak4-ra-sourced",
   "asset":   { "name": "IRAK4 inhibitor (small molecule)", "modality": "small_molecule" },
-  "target":  { "symbol": "IRAK4", "direction": "inhibit", "uniprotAccession": "Q9NWZ3" },
+  "target":  { "symbol": "IRAK4", "direction": "inhibit", "uniprot_accession": "Q9NWZ3" },
   "disease": { "name": "rheumatoid arthritis" },
-  "biomarkerPopulation": {
+  "biomarker_population": {
     "marker": "seropositive RA (RF and/or anti-CCP positive)",
-    "prevalenceInDisease": 0.62,        // SOURCED: doi:10.1002/acr.80009
-    "assayAvailable": true
+    "prevalence_in_disease": 0.62,      // SOURCED: doi:10.1002/acr.80009
+    "assay_available": true
   },
-  "endpoint": { "name": "ACR20 response at week 12", "type": "binary", "expectedEffectSize": 0.35 },
-  "mechanism": "…", "evidence": [ /* cited rows */ ], "uncertainty": 0.45
+  "endpoint": { "name": "ACR20 response at week 12", "type": "binary", "expected_effect_size": 0.35 },
+  "mechanism": "…", "evidence": [ /* cited rows */ ], "uncertainty": 0.45,
+  "as_of_date": null                    // evidence horizon for hindcasting
 }
 ```
 
@@ -86,21 +89,25 @@ and [`schemas/output.schema.json`](./schemas/output.schema.json), with the live
 example instance in `schemas/examples/`.
 
 **Output — a `RecruitabilityResult` JSON** on stdout (type: `recruitability.ts`).
-Real output from the bundled arthritis input (2026-08-16):
+Real output from the bundled arthritis request (live run, 2026-08-16 — committed at `schemas/examples/`):
 
 ```jsonc
+// org dialect — schemas/output.schema.json: all 18 keys always present
+// (null when unretrieved), the request echoed verbatim in `input`.
 {
-  "simulatedMonthsToEnroll": 398,          // named simulated on purpose
-  "simulatedMonthsRange": [81, 1026],
-  "score": 0,                               // 0..1 recruitability
-  "requiredN": 340,  "sites": 85,  "sitesBasis": "precedent",
-  "poweringBasis": "effect size d=0.35",
-  "screensPerEnrollee": 4,
-  "eligibility": { "multiplier": 0.4, "citedTrials": ["NCT01061736", "…"], "drivers": ["…"] },
-  "evidence": { "competingTrials": 189, "precedentTrials": ["NCT01061736", "…"] },
-  "failedPrecedents": [ { "nctId": "NCT02390700", "whyStopped": "Business decision based on lack of enrollment…" } ],
-  "counterfactual": { "achieves": "none", "change": "No biomarker relaxation works: even all-comers (100%) predicts 247 months at 85 sites…" },
-  "why": "…every factor with its stated basis…"
+  "input": { "id": "irak4-ra-sourced", "as_of_date": null, "…": "verbatim echo" },
+  "simulated_months_to_enroll": 455,       // named simulated on purpose
+  "simulated_months_range": [93, 1173],
+  "score": 0,                               // 0..1 recruitability — NOT probability of approval
+  "required_n": 340,  "sites": 85,  "sites_basis": "precedent",
+  "powering_basis": "effect size d=0.35",
+  "screens_per_enrollee": 4,
+  "eligibility": { "multiplier": 0.4, "cited_trials": ["NCT01061736", "…"], "drivers": ["…"] },
+  "evidence": { "competing_trials": 189, "precedent_trials": ["NCT01061736", "…"] },
+  "failed_precedents": [ { "nct_id": "NCT02390700", "why_stopped": "Business decision based on lack of enrollment…" } ],
+  "counterfactual": { "achieves": "none", "change": "No biomarker relaxation works…" },
+  "phase3_median_n": null, "precedent_median_n": 120, "waterfall_delta": -12,
+  "as_of_date": null, "why": "…every factor with its stated basis…"
 }
 ```
 
