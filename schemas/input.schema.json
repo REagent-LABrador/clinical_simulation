@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/REagent-LABrador/clinical_simulation/schemas/input.schema.json",
-  "title": "IndicationThesis (clinical-simulation request)",
-  "description": "The request a caller (the hypothesis station or an orchestrator) sends to the clinical-simulation station: one computable indication thesis. Field naming follows the organization dialect (snake_case, as in the simulation station's schemas); the station's boundary (simulate.ts) translates to its internal camelCase zod contract (managed/trial-recruitment-forecaster/thesis.ts), which remains authoritative for semantics. NOTHING here is ever inferred by the station: an unsupplied uniprot_accession stays unsupplied, an unsupplied as_of_date means 'evidence as of today' and is never back-filled. Invocation: `bun run simulate <request.json>`. The cache key a consumer may rely on is (id, as_of_date).",
+  "$id": "https://schemas.reagent-labrador.org/clinical/1.0.0/indication-thesis.schema.json",
+  "title": "LABrador IndicationThesis (snake_case v1.0.0)",
+  "description": "Canonical public request shared by hypothesis, orchestration, clinical, tractability, and comparison stations for one computable indication thesis. The wire format is snake_case. NOTHING is inferred to fill an absent field: an unsupplied uniprot_accession remains absent and a null/absent as_of_date means evidence as of today. Clinical invocation: `bun run simulate <request.json> --out <result.json>`. The cache key a consumer may rely on is (id, as_of_date).",
   "type": "object",
   "required": [
     "id",
