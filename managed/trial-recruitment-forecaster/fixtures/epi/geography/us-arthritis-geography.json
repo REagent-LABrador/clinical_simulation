@@ -1,0 +1,1046 @@
+{
+  "built_at": "2026-08-16",
+  "caveats": [
+    "COMPOSITE, NOT RA: every prevalence here is the CDC 5-condition arthritis composite (RA+OA+gout+lupus+fibromyalgia). RA itself is ~0.4-1.0% of US adults.",
+    "For an RA estimate: geography adult population x ra_scaling.prevalence_range. Never scale the composite by a ratio, and never use self-reported RA (7x inflated per doi:10.5888/pcd22.240393).",
+    "PLACES county values are model-based small-area estimates, not direct surveys; afflicted_estimate_composite = prevalence x total population (all ages denominator as published)."
+  ],
+  "counties_top_by_afflicted": [
+    {
+      "afflicted_estimate_composite": 1913342,
+      "arthritis_composite_prevalence_pct": 19.8,
+      "county": "Los Angeles",
+      "state": "CA",
+      "total_population": 9663345
+    },
+    {
+      "afflicted_estimate_composite": 1103895,
+      "arthritis_composite_prevalence_pct": 21.7,
+      "county": "Cook",
+      "state": "IL",
+      "total_population": 5087072
+    },
+    {
+      "afflicted_estimate_composite": 1077680,
+      "arthritis_composite_prevalence_pct": 23.5,
+      "county": "Maricopa",
+      "state": "AZ",
+      "total_population": 4585871
+    },
+    {
+      "afflicted_estimate_composite": 942849,
+      "arthritis_composite_prevalence_pct": 19.5,
+      "county": "Harris",
+      "state": "TX",
+      "total_population": 4835125
+    },
+    {
+      "afflicted_estimate_composite": 640915,
+      "arthritis_composite_prevalence_pct": 19.6,
+      "county": "San Diego",
+      "state": "CA",
+      "total_population": 3269973
+    },
+    {
+      "afflicted_estimate_composite": 598929,
+      "arthritis_composite_prevalence_pct": 19.1,
+      "county": "Orange",
+      "state": "CA",
+      "total_population": 3135755
+    },
+    {
+      "afflicted_estimate_composite": 595694,
+      "arthritis_composite_prevalence_pct": 23.9,
+      "county": "Riverside",
+      "state": "CA",
+      "total_population": 2492442
+    },
+    {
+      "afflicted_estimate_composite": 558441,
+      "arthritis_composite_prevalence_pct": 23.9,
+      "county": "Clark",
+      "state": "NV",
+      "total_population": 2336573
+    },
+    {
+      "afflicted_estimate_composite": 556181,
+      "arthritis_composite_prevalence_pct": 20.7,
+      "county": "Miami-Dade",
+      "state": "FL",
+      "total_population": 2686867
+    },
+    {
+      "afflicted_estimate_composite": 530174,
+      "arthritis_composite_prevalence_pct": 20.7,
+      "county": "Kings",
+      "state": "NY",
+      "total_population": 2561225
+    },
+    {
+      "afflicted_estimate_composite": 520097,
+      "arthritis_composite_prevalence_pct": 29.7,
+      "county": "Wayne",
+      "state": "MI",
+      "total_population": 1751169
+    },
+    {
+      "afflicted_estimate_composite": 505633,
+      "arthritis_composite_prevalence_pct": 19.4,
+      "county": "Dallas",
+      "state": "TX",
+      "total_population": 2606358
+    },
+    {
+      "afflicted_estimate_composite": 472056,
+      "arthritis_composite_prevalence_pct": 21.5,
+      "county": "San Bernardino",
+      "state": "CA",
+      "total_population": 2195611
+    },
+    {
+      "afflicted_estimate_composite": 469334,
+      "arthritis_composite_prevalence_pct": 21.5,
+      "county": "Tarrant",
+      "state": "TX",
+      "total_population": 2182947
+    },
+    {
+      "afflicted_estimate_composite": 463157,
+      "arthritis_composite_prevalence_pct": 23.6,
+      "county": "Broward",
+      "state": "FL",
+      "total_population": 1962531
+    },
+    {
+      "afflicted_estimate_composite": 459448,
+      "arthritis_composite_prevalence_pct": 20.4,
+      "county": "Queens",
+      "state": "NY",
+      "total_population": 2252196
+    },
+    {
+      "afflicted_estimate_composite": 457202,
+      "arthritis_composite_prevalence_pct": 21.9,
+      "county": "Bexar",
+      "state": "TX",
+      "total_population": 2087679
+    },
+    {
+      "afflicted_estimate_composite": 440648,
+      "arthritis_composite_prevalence_pct": 19.4,
+      "county": "King",
+      "state": "WA",
+      "total_population": 2271380
+    },
+    {
+      "afflicted_estimate_composite": 440201,
+      "arthritis_composite_prevalence_pct": 28.7,
+      "county": "Palm Beach",
+      "state": "FL",
+      "total_population": 1533801
+    },
+    {
+      "afflicted_estimate_composite": 371885,
+      "arthritis_composite_prevalence_pct": 22.9,
+      "county": "Middlesex",
+      "state": "MA",
+      "total_population": 1623952
+    },
+    {
+      "afflicted_estimate_composite": 365971,
+      "arthritis_composite_prevalence_pct": 23.1,
+      "county": "Sacramento",
+      "state": "CA",
+      "total_population": 1584288
+    },
+    {
+      "afflicted_estimate_composite": 364038,
+      "arthritis_composite_prevalence_pct": 23.9,
+      "county": "Suffolk",
+      "state": "NY",
+      "total_population": 1523170
+    },
+    {
+      "afflicted_estimate_composite": 353896,
+      "arthritis_composite_prevalence_pct": 28.7,
+      "county": "Cuyahoga",
+      "state": "OH",
+      "total_population": 1233088
+    },
+    {
+      "afflicted_estimate_composite": 342431,
+      "arthritis_composite_prevalence_pct": 22.3,
+      "county": "Hillsborough",
+      "state": "FL",
+      "total_population": 1535564
+    },
+    {
+      "afflicted_estimate_composite": 324885,
+      "arthritis_composite_prevalence_pct": 24.5,
+      "county": "Franklin",
+      "state": "OH",
+      "total_population": 1326063
+    },
+    {
+      "afflicted_estimate_composite": 324283,
+      "arthritis_composite_prevalence_pct": 20.3,
+      "county": "New York",
+      "state": "NY",
+      "total_population": 1597451
+    },
+    {
+      "afflicted_estimate_composite": 319176,
+      "arthritis_composite_prevalence_pct": 23.1,
+      "county": "Nassau",
+      "state": "NY",
+      "total_population": 1381715
+    },
+    {
+      "afflicted_estimate_composite": 315066,
+      "arthritis_composite_prevalence_pct": 24.8,
+      "county": "Oakland",
+      "state": "MI",
+      "total_population": 1270426
+    },
+    {
+      "afflicted_estimate_composite": 313082,
+      "arthritis_composite_prevalence_pct": 19.3,
+      "county": "Alameda",
+      "state": "CA",
+      "total_population": 1622188
+    },
+    {
+      "afflicted_estimate_composite": 311989,
+      "arthritis_composite_prevalence_pct": 23,
+      "county": "Bronx",
+      "state": "NY",
+      "total_population": 1356476
+    },
+    {
+      "afflicted_estimate_composite": 311680,
+      "arthritis_composite_prevalence_pct": 16.6,
+      "county": "Santa Clara",
+      "state": "CA",
+      "total_population": 1877592
+    },
+    {
+      "afflicted_estimate_composite": 303112,
+      "arthritis_composite_prevalence_pct": 20.6,
+      "county": "Orange",
+      "state": "FL",
+      "total_population": 1471416
+    },
+    {
+      "afflicted_estimate_composite": 292325,
+      "arthritis_composite_prevalence_pct": 30.4,
+      "county": "Pinellas",
+      "state": "FL",
+      "total_population": 961596
+    },
+    {
+      "afflicted_estimate_composite": 276377,
+      "arthritis_composite_prevalence_pct": 28,
+      "county": "St. Louis",
+      "state": "MO",
+      "total_population": 987059
+    },
+    {
+      "afflicted_estimate_composite": 274296,
+      "arthritis_composite_prevalence_pct": 25.8,
+      "county": "Pima",
+      "state": "AZ",
+      "total_population": 1063162
+    },
+    {
+      "afflicted_estimate_composite": 263029,
+      "arthritis_composite_prevalence_pct": 27.8,
+      "county": "Erie",
+      "state": "NY",
+      "total_population": 946147
+    },
+    {
+      "afflicted_estimate_composite": 262530,
+      "arthritis_composite_prevalence_pct": 30,
+      "county": "Macomb",
+      "state": "MI",
+      "total_population": 875101
+    },
+    {
+      "afflicted_estimate_composite": 259767,
+      "arthritis_composite_prevalence_pct": 25.2,
+      "county": "Duval",
+      "state": "FL",
+      "total_population": 1030822
+    },
+    {
+      "afflicted_estimate_composite": 256214,
+      "arthritis_composite_prevalence_pct": 30.7,
+      "county": "Lee",
+      "state": "FL",
+      "total_population": 834573
+    },
+    {
+      "afflicted_estimate_composite": 255909,
+      "arthritis_composite_prevalence_pct": 21.5,
+      "county": "Wake",
+      "state": "NC",
+      "total_population": 1190275
+    },
+    {
+      "afflicted_estimate_composite": 254851,
+      "arthritis_composite_prevalence_pct": 21.9,
+      "county": "Mecklenburg",
+      "state": "NC",
+      "total_population": 1163701
+    },
+    {
+      "afflicted_estimate_composite": 251795,
+      "arthritis_composite_prevalence_pct": 21.8,
+      "county": "Contra Costa",
+      "state": "CA",
+      "total_population": 1155025
+    },
+    {
+      "afflicted_estimate_composite": 251392,
+      "arthritis_composite_prevalence_pct": 21.2,
+      "county": "Salt Lake",
+      "state": "UT",
+      "total_population": 1185813
+    },
+    {
+      "afflicted_estimate_composite": 249352,
+      "arthritis_composite_prevalence_pct": 27.4,
+      "county": "Shelby",
+      "state": "TN",
+      "total_population": 910042
+    },
+    {
+      "afflicted_estimate_composite": 244362,
+      "arthritis_composite_prevalence_pct": 21.4,
+      "county": "Fairfax",
+      "state": "VA",
+      "total_population": 1141878
+    },
+    {
+      "afflicted_estimate_composite": 244052,
+      "arthritis_composite_prevalence_pct": 25.2,
+      "county": "Marion",
+      "state": "IN",
+      "total_population": 968460
+    },
+    {
+      "afflicted_estimate_composite": 243832,
+      "arthritis_composite_prevalence_pct": 25,
+      "county": "Capitol",
+      "state": "CT",
+      "total_population": 975328
+    },
+    {
+      "afflicted_estimate_composite": 239604,
+      "arthritis_composite_prevalence_pct": 25.8,
+      "county": "Pierce",
+      "state": "WA",
+      "total_population": 928696
+    },
+    {
+      "afflicted_estimate_composite": 238787,
+      "arthritis_composite_prevalence_pct": 24.1,
+      "county": "Westchester",
+      "state": "NY",
+      "total_population": 990817
+    },
+    {
+      "afflicted_estimate_composite": 236858,
+      "arthritis_composite_prevalence_pct": 25,
+      "county": "Prince George's",
+      "state": "MD",
+      "total_population": 947430
+    },
+    {
+      "afflicted_estimate_composite": 235379,
+      "arthritis_composite_prevalence_pct": 18.7,
+      "county": "Hennepin",
+      "state": "MN",
+      "total_population": 1258713
+    },
+    {
+      "afflicted_estimate_composite": 234953,
+      "arthritis_composite_prevalence_pct": 17.6,
+      "county": "Travis",
+      "state": "TX",
+      "total_population": 1334961
+    },
+    {
+      "afflicted_estimate_composite": 233187,
+      "arthritis_composite_prevalence_pct": 26.9,
+      "county": "Worcester",
+      "state": "MA",
+      "total_population": 866866
+    },
+    {
+      "afflicted_estimate_composite": 232293,
+      "arthritis_composite_prevalence_pct": 27.5,
+      "county": "Baltimore",
+      "state": "MD",
+      "total_population": 844703
+    },
+    {
+      "afflicted_estimate_composite": 229967,
+      "arthritis_composite_prevalence_pct": 25.1,
+      "county": "Milwaukee",
+      "state": "WI",
+      "total_population": 916205
+    },
+    {
+      "afflicted_estimate_composite": 229095,
+      "arthritis_composite_prevalence_pct": 27.7,
+      "county": "Hamilton",
+      "state": "OH",
+      "total_population": 827058
+    },
+    {
+      "afflicted_estimate_composite": 226513,
+      "arthritis_composite_prevalence_pct": 21.4,
+      "county": "Montgomery",
+      "state": "MD",
+      "total_population": 1058474
+    },
+    {
+      "afflicted_estimate_composite": 225923,
+      "arthritis_composite_prevalence_pct": 18.9,
+      "county": "Collin",
+      "state": "TX",
+      "total_population": 1195359
+    },
+    {
+      "afflicted_estimate_composite": 225041,
+      "arthritis_composite_prevalence_pct": 27.5,
+      "county": "Polk",
+      "state": "FL",
+      "total_population": 818330
+    },
+    {
+      "afflicted_estimate_composite": 220724,
+      "arthritis_composite_prevalence_pct": 21.7,
+      "county": "Fresno",
+      "state": "CA",
+      "total_population": 1017162
+    },
+    {
+      "afflicted_estimate_composite": 220137,
+      "arthritis_composite_prevalence_pct": 20.4,
+      "county": "Fulton",
+      "state": "GA",
+      "total_population": 1079105
+    },
+    {
+      "afflicted_estimate_composite": 216776,
+      "arthritis_composite_prevalence_pct": 26.8,
+      "county": "Oklahoma",
+      "state": "OK",
+      "total_population": 808866
+    },
+    {
+      "afflicted_estimate_composite": 215691,
+      "arthritis_composite_prevalence_pct": 21.8,
+      "county": "Honolulu",
+      "state": "HI",
+      "total_population": 989408
+    },
+    {
+      "afflicted_estimate_composite": 210610,
+      "arthritis_composite_prevalence_pct": 20.9,
+      "county": "Denton",
+      "state": "TX",
+      "total_population": 1007703
+    },
+    {
+      "afflicted_estimate_composite": 206573,
+      "arthritis_composite_prevalence_pct": 25.5,
+      "county": "Essex",
+      "state": "MA",
+      "total_population": 810089
+    },
+    {
+      "afflicted_estimate_composite": 205430,
+      "arthritis_composite_prevalence_pct": 22.3,
+      "county": "DuPage",
+      "state": "IL",
+      "total_population": 921213
+    },
+    {
+      "afflicted_estimate_composite": 204336,
+      "arthritis_composite_prevalence_pct": 27.3,
+      "county": "Monroe",
+      "state": "NY",
+      "total_population": 748482
+    },
+    {
+      "afflicted_estimate_composite": 200208,
+      "arthritis_composite_prevalence_pct": 23.7,
+      "county": "Snohomish",
+      "state": "WA",
+      "total_population": 844761
+    },
+    {
+      "afflicted_estimate_composite": 196705,
+      "arthritis_composite_prevalence_pct": 20,
+      "county": "Gwinnett",
+      "state": "GA",
+      "total_population": 983526
+    },
+    {
+      "afflicted_estimate_composite": 196441,
+      "arthritis_composite_prevalence_pct": 29.8,
+      "county": "Ocean",
+      "state": "NJ",
+      "total_population": 659197
+    },
+    {
+      "afflicted_estimate_composite": 194420,
+      "arthritis_composite_prevalence_pct": 20.3,
+      "county": "Bergen",
+      "state": "NJ",
+      "total_population": 957736
+    },
+    {
+      "afflicted_estimate_composite": 193730,
+      "arthritis_composite_prevalence_pct": 21.2,
+      "county": "Kern",
+      "state": "CA",
+      "total_population": 913820
+    },
+    {
+      "afflicted_estimate_composite": 193194,
+      "arthritis_composite_prevalence_pct": 30,
+      "county": "Brevard",
+      "state": "FL",
+      "total_population": 643979
+    },
+    {
+      "afflicted_estimate_composite": 191856,
+      "arthritis_composite_prevalence_pct": 26.7,
+      "county": "Jackson",
+      "state": "MO",
+      "total_population": 718560
+    },
+    {
+      "afflicted_estimate_composite": 185611,
+      "arthritis_composite_prevalence_pct": 28,
+      "county": "Jefferson",
+      "state": "AL",
+      "total_population": 662895
+    },
+    {
+      "afflicted_estimate_composite": 184051,
+      "arthritis_composite_prevalence_pct": 25.3,
+      "county": "Norfolk",
+      "state": "MA",
+      "total_population": 727473
+    },
+    {
+      "afflicted_estimate_composite": 182358,
+      "arthritis_composite_prevalence_pct": 25.6,
+      "county": "Davidson",
+      "state": "TN",
+      "total_population": 712334
+    },
+    {
+      "afflicted_estimate_composite": 181491,
+      "arthritis_composite_prevalence_pct": 20.2,
+      "county": "Hidalgo",
+      "state": "TX",
+      "total_population": 898471
+    },
+    {
+      "afflicted_estimate_composite": 179138,
+      "arthritis_composite_prevalence_pct": 28.3,
+      "county": "Pasco",
+      "state": "FL",
+      "total_population": 632996
+    },
+    {
+      "afflicted_estimate_composite": 178772,
+      "arthritis_composite_prevalence_pct": 19.5,
+      "county": "Fort Bend",
+      "state": "TX",
+      "total_population": 916778
+    },
+    {
+      "afflicted_estimate_composite": 178770,
+      "arthritis_composite_prevalence_pct": 20.7,
+      "county": "Middlesex",
+      "state": "NJ",
+      "total_population": 863623
+    },
+    {
+      "afflicted_estimate_composite": 176103,
+      "arthritis_composite_prevalence_pct": 22.3,
+      "county": "Multnomah",
+      "state": "OR",
+      "total_population": 789698
+    },
+    {
+      "afflicted_estimate_composite": 175716,
+      "arthritis_composite_prevalence_pct": 20.2,
+      "county": "El Paso",
+      "state": "TX",
+      "total_population": 869880
+    },
+    {
+      "afflicted_estimate_composite": 175043,
+      "arthritis_composite_prevalence_pct": 21.1,
+      "county": "Ventura",
+      "state": "CA",
+      "total_population": 829590
+    },
+    {
+      "afflicted_estimate_composite": 173628,
+      "arthritis_composite_prevalence_pct": 20.4,
+      "county": "Essex",
+      "state": "NJ",
+      "total_population": 851117
+    },
+    {
+      "afflicted_estimate_composite": 171169,
+      "arthritis_composite_prevalence_pct": 23,
+      "county": "El Paso",
+      "state": "CO",
+      "total_population": 744215
+    },
+    {
+      "afflicted_estimate_composite": 170023,
+      "arthritis_composite_prevalence_pct": 28.8,
+      "county": "Volusia",
+      "state": "FL",
+      "total_population": 590357
+    },
+    {
+      "afflicted_estimate_composite": 169351,
+      "arthritis_composite_prevalence_pct": 24.8,
+      "county": "Tulsa",
+      "state": "OK",
+      "total_population": 682868
+    },
+    {
+      "afflicted_estimate_composite": 167225,
+      "arthritis_composite_prevalence_pct": 24.9,
+      "county": "Bernalillo",
+      "state": "NM",
+      "total_population": 671586
+    },
+    {
+      "afflicted_estimate_composite": 167149,
+      "arthritis_composite_prevalence_pct": 31.2,
+      "county": "Summit",
+      "state": "OH",
+      "total_population": 535733
+    },
+    {
+      "afflicted_estimate_composite": 166773,
+      "arthritis_composite_prevalence_pct": 23.8,
+      "county": "Will",
+      "state": "IL",
+      "total_population": 700728
+    },
+    {
+      "afflicted_estimate_composite": 166223,
+      "arthritis_composite_prevalence_pct": 21.4,
+      "county": "Cobb",
+      "state": "GA",
+      "total_population": 776743
+    },
+    {
+      "afflicted_estimate_composite": 166000,
+      "arthritis_composite_prevalence_pct": 25.1,
+      "county": "Kent",
+      "state": "MI",
+      "total_population": 661354
+    },
+    {
+      "afflicted_estimate_composite": 163611,
+      "arthritis_composite_prevalence_pct": 23,
+      "county": "Montgomery",
+      "state": "TX",
+      "total_population": 711354
+    },
+    {
+      "afflicted_estimate_composite": 163397,
+      "arthritis_composite_prevalence_pct": 20.4,
+      "county": "San Joaquin",
+      "state": "CA",
+      "total_population": 800965
+    },
+    {
+      "afflicted_estimate_composite": 162334,
+      "arthritis_composite_prevalence_pct": 27.9,
+      "county": "Bristol",
+      "state": "MA",
+      "total_population": 581841
+    },
+    {
+      "afflicted_estimate_composite": 159465,
+      "arthritis_composite_prevalence_pct": 20.9,
+      "county": "DeKalb",
+      "state": "GA",
+      "total_population": 762992
+    },
+    {
+      "afflicted_estimate_composite": 159464,
+      "arthritis_composite_prevalence_pct": 34,
+      "county": "Sarasota",
+      "state": "FL",
+      "total_population": 469013
+    },
+    {
+      "afflicted_estimate_composite": 156566,
+      "arthritis_composite_prevalence_pct": 23.7,
+      "county": "Providence",
+      "state": "RI",
+      "total_population": 660615
+    },
+    {
+      "afflicted_estimate_composite": 155927,
+      "arthritis_composite_prevalence_pct": 22,
+      "county": "Lake",
+      "state": "IL",
+      "total_population": 708760
+    }
+  ],
+  "ra_scaling": {
+    "note": "Claims-validated diagnosed RA prevalence among US adults; use as the multiplier on adult population for an RA-afflicted estimate.",
+    "prevalence_range": [0.004, 0.01],
+    "source": "doi:10.1007/s00296-017-3726-1 (0.41-0.54% commercially insured, 2004-2014); upper bound from the commonly cited 0.6-1.0% (doi:10.1002/art.23177)"
+  },
+  "sources": {
+    "brfss": "https://data.cdc.gov/resource/dttw-5yxu.json?topic=Arthritis&year=2023&break_out=Overall&$limit=300",
+    "international_note": "Country-level disease-specific prevalence (incl. RA, cause_id 627): IHME GBD Results Tool (vizhub.healthdata.org/gbd-results) — 204 countries, free NON-COMMERCIAL license, CSV export, no API.",
+    "places": "https://data.cdc.gov/resource/swc5-untb.json?measureid=ARTHRITIS&datavaluetypeid=CrdPrv&$limit=4000"
+  },
+  "states": [
+    {
+      "arthritis_composite_prevalence_pct": 30.9,
+      "ci": [29.2, 32.6],
+      "location": "Alabama",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 24.1,
+      "ci": [22.7, 25.6],
+      "location": "Alaska",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.3,
+      "ci": [null, null],
+      "location": "All States and DC (median) **",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.3,
+      "ci": [null, null],
+      "location": "All States, DC and Territories (median) **",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 25.5,
+      "ci": [24.4, 26.7],
+      "location": "Arizona",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 30.3,
+      "ci": [28.8, 31.8],
+      "location": "Arkansas",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 21,
+      "ci": [19.9, 22.1],
+      "location": "California",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 22.5,
+      "ci": [21.4, 23.5],
+      "location": "Colorado",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 24.2,
+      "ci": [22.9, 25.5],
+      "location": "Connecticut",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 28.9,
+      "ci": [27, 30.7],
+      "location": "Delaware",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 16.6,
+      "ci": [14.9, 18.3],
+      "location": "District of Columbia",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.3,
+      "ci": [24.9, 27.8],
+      "location": "Florida",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 23.9,
+      "ci": [22.7, 25.1],
+      "location": "Georgia",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 19.9,
+      "ci": [16.9, 22.9],
+      "location": "Guam",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 23.6,
+      "ci": [22.2, 24.9],
+      "location": "Hawaii",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.8,
+      "ci": [25.4, 28.2],
+      "location": "Idaho",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 24.5,
+      "ci": [22.9, 26.2],
+      "location": "Illinois",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 29.2,
+      "ci": [28.2, 30.2],
+      "location": "Indiana",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 27.1,
+      "ci": [25.9, 28.2],
+      "location": "Iowa",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.1,
+      "ci": [25, 27.2],
+      "location": "Kansas",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 30.7,
+      "ci": [29.1, 32.2],
+      "location": "Louisiana",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 32.7,
+      "ci": [31.5, 33.8],
+      "location": "Maine",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 24.7,
+      "ci": [23.7, 25.7],
+      "location": "Maryland",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.1,
+      "ci": [24.8, 27.4],
+      "location": "Massachusetts",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 29.5,
+      "ci": [28.4, 30.7],
+      "location": "Michigan",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 22.1,
+      "ci": [21.2, 23],
+      "location": "Minnesota",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 31.2,
+      "ci": [29.2, 33.1],
+      "location": "Mississippi",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 29.1,
+      "ci": [27.7, 30.5],
+      "location": "Missouri",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 29.1,
+      "ci": [27.8, 30.4],
+      "location": "Montana",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 23.9,
+      "ci": [23, 24.9],
+      "location": "Nebraska",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 24.4,
+      "ci": [21.8, 27.2],
+      "location": "Nevada",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 28.6,
+      "ci": [27.1, 30],
+      "location": "New Hampshire",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 22,
+      "ci": [20.9, 23.2],
+      "location": "New Jersey",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.2,
+      "ci": [24, 28.4],
+      "location": "New Mexico",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 23.3,
+      "ci": [22.3, 24.2],
+      "location": "New York",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 27.2,
+      "ci": [25.3, 29],
+      "location": "North Carolina",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26,
+      "ci": [24.6, 27.3],
+      "location": "North Dakota",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 30.2,
+      "ci": [29.1, 31.2],
+      "location": "Ohio",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 29.1,
+      "ci": [27.8, 30.3],
+      "location": "Oklahoma",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 27.5,
+      "ci": [26.1, 29],
+      "location": "Oregon",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.5,
+      "ci": [24.6, 28.3],
+      "location": "Puerto Rico",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.2,
+      "ci": [24.6, 27.7],
+      "location": "Rhode Island",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 29.6,
+      "ci": [28.5, 30.8],
+      "location": "South Carolina",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.2,
+      "ci": [23.5, 28.9],
+      "location": "South Dakota",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 33.2,
+      "ci": [31.5, 34.8],
+      "location": "Tennessee",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 21,
+      "ci": [19.7, 22.4],
+      "location": "Texas",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 22,
+      "ci": [21.1, 23],
+      "location": "Utah",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 28.5,
+      "ci": [27, 30],
+      "location": "Vermont",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 23.5,
+      "ci": [20.7, 26.4],
+      "location": "Virgin Islands",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 27,
+      "ci": [25.6, 28.5],
+      "location": "Virginia",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 24.4,
+      "ci": [23.7, 25],
+      "location": "Washington",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 39.7,
+      "ci": [38, 41.4],
+      "location": "West Virginia",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.7,
+      "ci": [25.8, 27.7],
+      "location": "Wisconsin",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    },
+    {
+      "arthritis_composite_prevalence_pct": 26.6,
+      "ci": [25, 28.1],
+      "location": "Wyoming",
+      "source": "CDC BRFSS 2023, dataset dttw-5yxu (survey, adults 18+, doctor-diagnosed composite)"
+    }
+  ]
+}
