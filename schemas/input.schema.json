@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/REagent-LABrador/clinical_simulation/schemas/input.schema.json",
+  "title": "IndicationThesis (clinical-simulation request)",
+  "description": "The request a caller (the hypothesis station or an orchestrator) sends to the clinical-simulation station: one computable indication thesis. Authoritative shape is the zod contract in managed/trial-recruitment-forecaster/thesis.ts — this schema mirrors it for cross-repo consumers and is checked against the committed fixtures. NOTHING here is ever inferred by the station: an unsupplied uniprotAccession stays unsupplied, an unsupplied asOf means 'evidence as of today' and is never back-filled with a date. Invocation: `bun run simulate <thesis.json> [--as-of YYYY-MM-DD]`. The cache key a consumer may rely on is (id, asOf).",
+  "type": "object",
+  "required": ["id", "asset", "target", "disease", "biomarkerPopulation", "endpoint", "mechanism"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "description": "Caller-chosen stable identifier for this thesis; echoed nowhere else, used for caching and cross-referencing runs.", "type": "string" },
+    "asset": {
+      "type": "object",
+      "required": ["name", "modality"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "modality": { "description": "Wide on purpose — upstream must never misdescribe an antibody as a small molecule to satisfy a downstream consumer.", "enum": ["antibody", "small_molecule", "peptide", "oligonucleotide", "cell_therapy", "other"] },
+        "sponsor": { "type": "string" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["symbol", "direction"],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": { "description": "Gene symbol. The tractability station keys on uniprotAccession instead — supply it when known.", "type": "string" },
+        "direction": { "enum": ["inhibit", "activate", "degrade", "block", "modulate"] },
+        "uniprotAccession": { "description": "The cross-station join key (e.g. IRAK4 -> Q9NWZ3). Optional; resolution is the caller's job, never this station's.", "type": "string", "pattern": "^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})(-[0-9]+)?$" }
+      }
+    },
+    "disease": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "description": "The indication as a ClinicalTrials.gov-searchable condition name — this string drives every registry query.", "type": "string" },
+        "subtype": { "type": "string" }
+      }
+    },
+    "biomarkerPopulation": {
+      "description": "The population the trial would actually enrol. prevalenceInDisease is the single most consequential number this station consumes; prefer SOURCED values (see fixtures/epi/ for the cited-record pattern) over analyst assumptions, and keep the marker string consistent with the epi record's case definition — a sourced number under a mismatched definition is a silent error.",
+      "type": "object",
+      "required": ["marker", "prevalenceInDisease", "assayAvailable"],
+      "additionalProperties": false,
+      "properties": {
+        "marker": { "type": "string" },
+        "prevalenceInDisease": { "type": "number", "minimum": 0, "maximum": 1 },
+        "assayAvailable": { "type": "boolean" }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "required": ["name", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "enum": ["continuous", "binary", "time_to_event"] },
+        "expectedEffectSize": { "description": "Standardised effect size (Cohen's d) the thesis predicts. When present it drives powering; the output reports the basis either way, and the indication's phase-3 precedent median floors the result.", "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "mechanism": { "description": "Free-text causal story: target -> pathway -> cell type -> phenotype.", "type": "string" },
+    "mechanismHypothesis": { "description": "Structural mechanism class for the tractability station (its chain selection is load-bearing on this). Absent means unknown; never derived here.", "enum": ["orthosteric", "allosteric", "oligomer_destabilisation", "unknown"] },
+    "tissue": { "type": "string" },
+    "evidence": {
+      "description": "Traceable claims. `source` must be a real identifier (NCT id, PMID, DOI, database accession) — unsourced claims are unrepresentable by design. `no_effect` is a null result, distinct from evidence-against; consumers weighing only supports/contradicts must treat it as neutral, never as contradicts.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "direction", "source", "sourceType", "strength"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": { "type": "string" },
+          "direction": { "enum": ["supports", "contradicts", "no_effect"] },
+          "source": { "type": "string" },
+          "sourceType": { "enum": ["trial", "publication", "database", "simulation"] },
+          "strength": { "description": "0 = anecdote, 1 = randomised human outcome data.", "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "uncertainty": { "description": "0 = fully determined, 1 = pure speculation. Set by upstream stations.", "type": "number", "minimum": 0, "maximum": 1 },
+    "asOf": { "description": "Invocation option, ISO date: roll the evidence horizon back so the run cannot see registry evidence first-posted or completed after this date (leak-free hindcasting). The one documented open channel: the model-based eligibility read cannot have its knowledge sealed to the horizon.", "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+  }
+}

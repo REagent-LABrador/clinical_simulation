@@ -80,6 +80,11 @@ pulls live ClinicalTrials.gov precedent for the disease, computes the model
 above (velocity → narrowing → eligibility via a Claude read of real I/E prose →
 competition → powering), and runs the counterfactual search.
 
+Machine-readable contracts (org convention, JSON Schema 2020-12, cross-checked
+against the committed fixtures and a real run): [`schemas/input.schema.json`](./schemas/input.schema.json)
+and [`schemas/output.schema.json`](./schemas/output.schema.json), with the live
+example instance in `schemas/examples/`.
+
 **Output — a `RecruitabilityResult` JSON** on stdout (type: `recruitability.ts`).
 Real output from the bundled arthritis input (2026-08-16):
 
